@@ -1,0 +1,72 @@
+# Broadway on Nashville v3 - scene map (Gate 3 - Outline). No image generation happens in this stage.
+# One light for the whole game: every shade layer and every lit clip renders from art/lighting/rig.json.
+# Screen terms: "left" = the player's left. Blender terms (symbol scenes): x right, y away from the viewer, z up;
+# the camera looks along +y.
+
+setting: >
+  The inside of an empty honky-tonk on Lower Broadway at night, seen straight on toward its back wall. Three zones
+  left to right: the stage (left), the brick wall with gold records and hanging guitars (middle, behind the board),
+  the bar (right). Dark polished wood floor. No people.
+
+light:
+  key:
+    source: the two stage lamps and the follow-spot rig above the stage, upper left of the room
+    from: upper-left, toward the viewer
+    azimuth_deg: 135        # 0 = from screen right, 90 = from straight above, 180 = from screen left
+    elevation_deg: 35       # how far the light leans toward the viewer out of the picture plane
+    colour_temp_k: 3200     # warm tungsten
+    rgb: [1.0, 0.92, 0.80]
+  fill:
+    source: the room's own dim bounce off the wood (no lamp)
+    character: low, warm; never fills the cel shadow back to flat
+    rgb: [0.55, 0.42, 0.36]
+  shadow:
+    colour: cool violet multiply (the traditional animation shadow colour, never grey)
+    rgb: [0.47, 0.40, 0.66]
+  rim:
+    source: the bar's teal back-shelf light, from the right and slightly behind
+    from: right, behind
+    azimuth_deg: 10
+    elevation_deg: -20      # behind the subject (away from the viewer)
+    colour_temp_k: 9000
+    rgb: [0.34, 0.92, 0.86]
+  practicals:               # light sources that are IN the picture (they glow; they do not light the symbols)
+    - {name: neon signs, colours: [hot pink, electric blue, red], layer: background}
+    - {name: party bulb string, colour: marquee amber, layer: background}
+    - {name: stage footlights, colour: marquee amber, layer: background}
+    - {name: FS star marquee bulbs + FS neon, colour: [marquee amber, hot pink], layer: board}
+    - {name: XFS jukebox tubes + XFS neon, colour: [electric blue, red, amber], layer: board}
+
+layers:   # back to front; band = vertical share of the 16:9 frame (0 top, 1 bottom)
+  - id: bg_room
+    what: the bar room plate (unlit albedo) + its shade + its light layers
+    band: [0.0, 1.0]
+    light_facing: back wall faces the viewer; stage lamps hang upper left and throw the key down-right
+  - id: bg_light_runtime
+    what: neon flicker, bulb chase, stage beams, haze + dust in the beams, bottle glints, fan shadows
+    band: [0.0, 0.85]
+    light_facing: additive (screen) over the room; beams fall from upper left
+  - id: board_frame
+    what: the stage-frame around the reels (kept), its marquee bulbs
+    band: [0.06, 0.94]
+    light_facing: lit like the symbols (key upper left)
+  - id: board_back
+    what: the dark navy reel window
+    band: [0.10, 0.90]
+    light_facing: none (a backdrop)
+  - id: symbols
+    what: H1-H7, L1, L3, L4, M (Gold Record), BS (FS), ES (XFS)
+    band: [0.10, 0.90]
+    light_facing: key upper left (cel shadow lower right), teal rim on the right edge
+  - id: board_fx
+    what: win string (plucked guitar string), break kits, glow behind FS/XFS, spotlight (Encore)
+    band: [0.06, 0.94]
+    light_facing: additive; the win string catches the key on its upper edge
+  - id: title_sign
+    what: BROADWAY ON NASHVILLE neon sign right of the board (kept)
+    band: [0.10, 0.45]
+    light_facing: practical (glows)
+  - id: hud
+    what: the plain bet bar (kept exactly, owner rule)
+    band: [0.92, 1.0]
+    light_facing: none

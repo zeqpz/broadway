@@ -1,0 +1,303 @@
+{
+  "generated_by": "tools/broadway/v3/contracts3.py from tools/broadway/v3/rigs.py + rigs_specs.py",
+  "lighting": "art/lighting/rig.json (one rig: key upper left az 135 el 35, violet cel shadow, teal rim from the right)",
+  "fallbacks": {
+    "multi": "hit",
+    "appear": "land"
+  },
+  "symbols": {
+    "H1": {
+      "class": "Crooner",
+      "tier": "high",
+      "master_px": 1024,
+      "bones": {
+        "head": null,
+        "hat": "head",
+        "mic": null,
+        "point": null
+      },
+      "pieces": [],
+      "overlays": [],
+      "lights": [],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "rhinestone",
+        "note",
+        "note_gold"
+      ],
+      "performance": "The Crooner: croons and sways; lands with his hat popping and the mic snapping to his mouth; belts a note (head back, mic up, notes and rhinestone twinkles); appears in a spotlight with a turn and a 'ta-da'."
+    },
+    "H2": {
+      "class": "Bachelorette",
+      "tier": "high",
+      "master_px": 1024,
+      "bones": {
+        "head": null,
+        "hat": "head",
+        "veil": "head",
+        "hair": null,
+        "arm": null,
+        "fist": "arm"
+      },
+      "pieces": [],
+      "overlays": [],
+      "lights": [
+        "stick"
+      ],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "confetti_pink",
+        "star_pink",
+        "confetti_blue",
+        "confetti_gold"
+      ],
+      "performance": "Woo! Bobs to the beat waving her glow stick; lands with the veil flicking; wins with a crouch, a jump and three fist pumps under a shower of confetti; appears popping up from below, stick thrust high."
+    },
+    "H3": {
+      "class": "Fiddler",
+      "tier": "high",
+      "master_px": 1024,
+      "bones": {
+        "head": null,
+        "hat": "head",
+        "fiddle": null,
+        "bow": null
+      },
+      "pieces": [
+        "bow"
+      ],
+      "overlays": [],
+      "lights": [],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "hay",
+        "note2",
+        "string"
+      ],
+      "performance": "Eyes shut in bliss, sawing slow; lands with his hat hopping; wins with a breakneck hoedown (the bow flies, notes pour off the strings, a string snaps and curls at the end); appears with a sweep of the bow and a hat tip."
+    },
+    "H4": {
+      "class": "Bull",
+      "tier": "high",
+      "master_px": 1024,
+      "bones": {
+        "body": null,
+        "head": "body",
+        "tail": "body",
+        "fore": "body"
+      },
+      "pieces": [],
+      "overlays": [],
+      "lights": [],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "hay",
+        "puff"
+      ],
+      "performance": "Rocks on its pole like a machine idling; lands with a slam and a snort; wins by BUCKING (hard mechanical reversals, head shaking, tail whipping, hay and dust flying); appears charging in from the left and skidding."
+    },
+    "H5": {
+      "class": "HotChicken",
+      "tier": "high",
+      "master_px": 1024,
+      "bones": {
+        "flameL": null,
+        "flameR": null,
+        "chicken": null,
+        "pickles": "chicken",
+        "flameC": "pickles"
+      },
+      "pieces": [
+        "flameC",
+        "flameL",
+        "flameR"
+      ],
+      "overlays": [],
+      "lights": [
+        "heat",
+        "warm"
+      ],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "crumb",
+        "sauce",
+        "pickle",
+        "crumb_bread",
+        "flame"
+      ],
+      "performance": "Flames licking, the pickles bobbing; lands with a splat (crumbs fly, the pickle stack hops); wins by catching fire (flames flare and roar, the chicken shakes, sauce flies, a red heat glow throbs); appears dropping in and igniting one flame after another."
+    },
+    "H6": {
+      "class": "Boot",
+      "tier": "high",
+      "master_px": 1024,
+      "bones": {
+        "shaft": null,
+        "rowel": null
+      },
+      "pieces": [
+        "rowel"
+      ],
+      "overlays": [],
+      "lights": [],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "rhinestone",
+        "spark_gold",
+        "star"
+      ],
+      "performance": "Taps heel-and-toe with the spur turning; lands with a stomp and a ring of dust; wins with a line-dance (toe up, stomp, heel up, stomp, a twist, a last big stomp), the rowel whirring and the rhinestones sparkling; appears dropping heel-first."
+    },
+    "H7": {
+      "class": "Banjo",
+      "tier": "high",
+      "master_px": 1024,
+      "bones": {
+        "neck": null,
+        "peghead": "neck",
+        "drum": null
+      },
+      "pieces": [],
+      "overlays": [
+        "strings"
+      ],
+      "lights": [],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "note",
+        "string",
+        "splinter",
+        "note2"
+      ],
+      "performance": "Sways with the neck lagging; lands with a thunk and a twanging neck; wins with three strums and a roll (the drum head pulses, the strings light up gold on every stroke, notes fly, a last twang at the pegs); appears spinning in like it was tossed to you."
+    },
+    "L1": {
+      "class": "Horseshoe",
+      "tier": "low",
+      "master_px": 1024,
+      "bones": {},
+      "pieces": [],
+      "overlays": [],
+      "lights": [
+        "glow"
+      ],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "spark_gold",
+        "twinkle_gold"
+      ],
+      "performance": "Rocks gently; lands with a clank, rocking on its curve and kicking sparks; wins with a lucky flip (a spin round its upright axis with a hop, a gold shine sweeping across); appears tossed in like a ringer."
+    },
+    "L3": {
+      "class": "Pick",
+      "tier": "low",
+      "master_px": 1024,
+      "bones": {},
+      "pieces": [],
+      "overlays": [],
+      "lights": [],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "note",
+        "spark_gold"
+      ],
+      "performance": "Wobbles; lands with a flick; wins by strumming (swinging hard both ways, the point sparking on every stroke, its star glinting); appears flicked in, spinning."
+    },
+    "L4": {
+      "class": "Harmonica",
+      "tier": "low",
+      "master_px": 1024,
+      "bones": {},
+      "pieces": [],
+      "overlays": [],
+      "lights": [],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "note",
+        "spring",
+        "nut",
+        "steam"
+      ],
+      "performance": "Bobs; lands with a thunk; wins being played (sliding along the lips, a vibrato shiver, notes rising and puffs of breath out the end); appears sliding in from the side."
+    },
+    "M": {
+      "class": "GoldRecord",
+      "tier": "multiplier",
+      "master_px": 1024,
+      "bones": {},
+      "pieces": [],
+      "overlays": [],
+      "lights": [
+        "glow",
+        "rays"
+      ],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "spark_gold",
+        "twinkle_gold",
+        "note_gold"
+      ],
+      "performance": "Spins like it is on the turntable; lands dropping onto the platter (a coin-wobble and a spin); wins spinning up with gold rays; 'multi' (a multiplier applied) whips round three times with a flash; appears flipping in."
+    },
+    "BS": {
+      "class": "FSStar",
+      "tier": "scatter (FS)",
+      "master_px": 1024,
+      "bones": {
+        "fs": null
+      },
+      "pieces": [],
+      "overlays": [
+        "b0",
+        "b1",
+        "b2",
+        "neon",
+        "neon_off"
+      ],
+      "lights": [
+        "glow",
+        "halo",
+        "rays"
+      ],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "star",
+        "twinkle_gold",
+        "confetti_pink"
+      ],
+      "performance": "A Broadway marquee star: bulbs chasing round its edge, the FS neon buzzing, gold rays turning behind and a pink glow breathing - the bonus symbol is the brightest thing on the board. Lands with every bulb flashing and the neon popping on; wins (the trigger) with a crouch, a big pop and the letters thumping to the beat under bursts of stars; appears from dark: the star swells in, the neon flickers on, the bulbs light in sequence."
+    },
+    "ES": {
+      "class": "Jukebox",
+      "tier": "scatter (XFS)",
+      "master_px": 1024,
+      "bones": {
+        "top": null,
+        "xfs": null
+      },
+      "pieces": [],
+      "overlays": [
+        "arch",
+        "arch2",
+        "grille",
+        "neon",
+        "neon_off",
+        "tube_hi",
+        "tube_lo",
+        "tube_mid"
+      ],
+      "lights": [
+        "glow",
+        "halo",
+        "rays"
+      ],
+      "breaks_into": [
+        "torn pieces (ink edges)",
+        "bubble_blue",
+        "note",
+        "confetti_blue"
+      ],
+      "performance": "The extreme scatter is a jukebox that is ON: it bounces to the beat, its tubes fill with light bottom to top, bubbles rise in them, the arch glows pink and gold, the XFS neon hums blue and rays turn behind. Lands with a thump and every light flashing; wins (the trigger) kicking into a full song (bounce, tubes racing, the letters thumping, notes pouring out of the grille); appears powering up from dark, tube by tube."
+    }
+  }
+}

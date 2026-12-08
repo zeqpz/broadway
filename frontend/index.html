@@ -511,7 +511,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   .bonusintro .byou, .bonusintro .bfs { --depth: 9px; } .bonusintro .bhow { --depth: 4px; }
   .bonusintro .byou, .bonusintro .bfs {
     font-size: clamp(24px, 4.8vh, 44px); text-transform: uppercase; line-height: 1;
-    color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.8), 0 0 24px rgba(63, 224, 255,.85);
+    color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.8), 0 0 24px rgba(var(--bglow, 240, 178, 58), .85);   /* (Broadway: the bonus's light, not cyan) */
   }
   .bonusintro .byou { font-family: "Apocalypse Grunge", var(--disp); margin-top: 1.2vh; letter-spacing: .04em; }
   .bonusintro .bfs {
@@ -567,7 +567,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
      Extreme Bonus (.x) - and land with a pop, FREE SPINS flickers on under them and the
      how-it-works box rises in last. Scale and opacity only: the pieces' wander keeps its translate. */
   .bonusintro { --bglow: 255, 213, 74; }
-  .bonusintro.x { --bglow: 63, 224, 255; }
+  .bonusintro.x { --bglow: 53, 178, 255; }   /* XFS: jukebox blue */
   .bonusintro .bstack { position: relative; }
   .bonusintro.up .blogo { animation: bslam .72s cubic-bezier(.2, 1.2, .3, 1) .3s both, bneon 1.1s steps(1) .3s both; }
   .bonusintro.up .byou { animation: bpop .5s cubic-bezier(.2, 1.35, .3, 1) .75s both; }
@@ -589,7 +589,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   }
   .bonusintro.up .brays { opacity: 1; transition-delay: 1s; }
   @keyframes braysTurn { to { rotate: 360deg; } }
-  .bonusintro.x .bfs { color: #FFB36B; text-shadow: 0 4px 0 rgba(0,0,0,.8), 0 0 24px rgba(63, 224, 255, .75); }
+  .bonusintro.x .bfs { color: #FFB36B; text-shadow: 0 4px 0 rgba(0,0,0,.8), 0 0 24px rgba(53, 178, 255, .75); }
   @media (prefers-reduced-motion: reduce) {
     .bonusintro, .bonusintro .wall, .bonusintro .inner { transition: none !important; animation: none !important; }
     .bonusintro .blogo, .bonusintro .byou, .bonusintro .bnum, .bonusintro .bfig, .bonusintro .bfs, .bonusintro .bhow, .bonusintro .brays { animation: none !important; }
@@ -704,7 +704,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   }
   /* the lettering glows in its tier's paint; the light is cut to the lettering and brightens its
      paint without lifting the black line (overlay), riding the lettering's own wander */
-  .totalwin .twhead .twlogo.on { filter: drop-shadow(0 10px 22px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(var(--hglow, 63, 224, 255), .55)); }
+  .totalwin .twhead .twlogo.on { filter: drop-shadow(0 10px 22px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(var(--hglow, 240, 178, 58), .55)); }
   .totalwin .twsheen {
     grid-area: 1 / 1; width: var(--lw); height: 100%; z-index: 2; pointer-events: none; opacity: 0;
     -webkit-mask: var(--art, none) center / 100% auto no-repeat; mask: var(--art, none) center / 100% auto no-repeat;
@@ -1456,7 +1456,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   table.hist td.win { color: var(--green); font-weight: 600; }
   table.hist td.zero { color: var(--ink-soft); }
   .banner.mega .big { color: #FFD54A; text-shadow: 0 4px 0 rgba(0,0,0,.75), 0 0 22px rgba(0,0,0,.9), 0 0 34px rgba(255, 213, 74,.55); }
-  .banner.epic .big { color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.75), 0 0 22px rgba(0,0,0,.9), 0 0 40px rgba(63, 224, 255,1), 0 0 70px rgba(63, 224, 255,.8); }
+  .banner.epic .big { color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.75), 0 0 22px rgba(0,0,0,.9), 0 0 40px rgba(255, 79, 160, 1), 0 0 70px rgba(240, 178, 58, .8); }
 
   /* main — slots front and center, info cards beneath */
   .main { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 64px 20px 22px; align-items: center; }
@@ -1695,14 +1695,13 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
      --multi-rate times as fast as it was first timed (MULTI_RATE in the script) */
   .cell.boom { animation: multiboom calc(.55s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.2,.9,.3,1.4); z-index: 2; }
   .cell.hit  { animation: multihit calc(.5s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.25,.85,.35,1); }
-  @keyframes multiboom {   /* Power Outage: the surge crackles, swells and flashes white-hot - then it blows */
-    0%   { transform: none; filter: none; }
-    12%  { transform: rotate(-6deg) scale(1.06); filter: brightness(1.3) drop-shadow(0 0 8px rgb(63 224 255)); }
-    24%  { transform: rotate(6deg) scale(1.1); filter: brightness(1.1) drop-shadow(0 0 4px rgb(63 224 255)); }
-    36%  { transform: rotate(-5deg) scale(1.14); filter: brightness(1.8) drop-shadow(0 0 16px rgb(255 213 74)); }
-    48%  { transform: rotate(4deg) scale(1.18); filter: brightness(1.2) drop-shadow(0 0 6px rgb(63 224 255)); }
-    62%  { transform: rotate(-2deg) scale(1.24); filter: brightness(2.4) drop-shadow(0 0 24px rgb(255 255 240)); }
-    100% { transform: none; filter: none; }
+  @keyframes multiboom {   /* Broadway: the Gold Record spins up - wound back, a fast turn, a gold flash at its top - and lands */
+    0%   { transform: scale(1) rotate(0deg); filter: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+    14%  { transform: scale(.94) rotate(-16deg); filter: brightness(1); animation-timing-function: cubic-bezier(.55, 0, .8, .45); }
+    46%  { transform: scale(1.14) rotate(230deg); filter: brightness(1.25) drop-shadow(0 0 8px rgb(240 178 58)); animation-timing-function: linear; }
+    62%  { transform: scale(1.22) rotate(345deg); filter: brightness(1.7) drop-shadow(0 0 18px rgb(255 214 120)); animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+    80%  { transform: scale(1.06) rotate(366deg); filter: brightness(1.1) drop-shadow(0 0 6px rgb(240 178 58)); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+    100% { transform: scale(1) rotate(360deg); filter: none; }
   }
   @keyframes multihit {
     0%   { transform: none; }
@@ -1742,10 +1741,13 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
      stretch is on scale/rotate, so this transform rides on top of it */
   .multlayer .gmult.bare { opacity: .95; animation: gmultIn calc(.42s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.2,.9,.3,1.35); }
   /* the idle wander runs on transform (on the compositor), so the pop and the fade use scale */
-  @keyframes gmultIn {   /* condensing out of spirit mist: big, blurred and glowing, tightening into the figure */
-    0%   { scale: 1.45; opacity: 0; filter: blur(8px) brightness(2.4); }
-    55%  { scale: .96; opacity: 1; filter: blur(1.5px) brightness(1.5); }
-    100% { scale: 1; filter: blur(0) brightness(1); }
+  /* (Broadway v3: scale and opacity only. Power Outage's "spirit mist" - a blur and a brightness animated on each
+     masked value - was a render pass per value per frame: ~80 ms frames while a board of values came out from under
+     its bursting tiles, measured 2026-12-07) */
+  @keyframes gmultIn {   /* popping out of the light: big and faint, tightening into the figure */
+    0%   { scale: 1.45; opacity: 0; }
+    55%  { scale: .96; opacity: 1; }
+    100% { scale: 1; }
   }
   /* and a value a Multi has just set on a cell pops in the same way, still faint behind the tile */
   .multlayer .gmult.arrive { animation: gmultIn calc(.42s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.2,.9,.3,1.35); }
@@ -1753,11 +1755,11 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   /* a line drop (math v5): a winning cluster's small multiplier drops into its cell from just
      above and lands with a bounce, on translate so the idle stretch and the pop ride on top */
   .multlayer .gmult.drop { animation: gmultDrop calc(.5s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.3,.9,.35,1.3); }
-  @keyframes gmultDrop {
-    0%   { translate: 0 -55%; opacity: 0; filter: brightness(2); }
-    45%  { translate: 0 6%; opacity: 1; filter: brightness(1.5); }
+  @keyframes gmultDrop {   /* (no brightness flash: a filter animated per value, as gmultIn above) */
+    0%   { translate: 0 -55%; opacity: 0; }
+    45%  { translate: 0 6%; opacity: 1; }
     70%  { translate: 0 -4%; }
-    100% { translate: 0 0; filter: brightness(1); }
+    100% { translate: 0 0; }
   }
   @media (prefers-reduced-motion: reduce) { .multlayer .gmult.drop { animation: none; } }
   /* and when a new spin clears the board it fades away, drawing in a little, rather than
@@ -1767,26 +1769,15 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   /* the burst layer (burstIcon()): one canvas over the board, hanging past its edges so the
      pieces can fly over the frame; above the tiles, below nothing that matters */
   .shardlayer { position: absolute; z-index: 4; pointer-events: none; }   /* the icon's pieces fly over everything */
-  /* The win line (owner, 2026-11-03): a stroke of WHITE spray paint swept across the cluster like a
-     can - a dense core with a speckled overspray edge, thinner than the old puffs, a soft dark
-     under-glow so it reads over the white stickers - drawn on along a smoothed path (drawWinLine
-     stamps it onto two canvases sized to the cluster, a little more each frame), then a few small
-     white runs of paint drip off it. Two sheets take turns, so one line fades out with its
-     cluster's moment while the next one draws. */
+  /* The win line (Broadway on Nashville, 2026-12-07): a plucked guitar string through the cluster, everything of it
+     drawn in the one canvas of its sheet (winstring.js) - no elements beside it. Two sheets take turns, so one line
+     fades out with its cluster's moment while the next one draws. */
   .lineLayer { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
   .lineLayer .lsheet { position: absolute; display: none; }
   .lineLayer .lsheet.on, .lineLayer .lsheet.out { display: block; }
   .lineLayer .lsheet.out { opacity: 0; transition: opacity calc(.42s * var(--tempo, 1)) ease-in; }
   .lineLayer canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-  .lineLayer b {
-    position: absolute; width: 4px; height: var(--len, 16px); margin: -1px 0 0 -2px;
-    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 40' preserveAspectRatio='none'><path d='M1 0h6c-.4 9-1.2 20-1.3 28a3.4 3.4 0 1 1-3.4 0C2.2 20 1.4 9 1 0z' fill='%23fff'/></svg>") center top / 100% 100% no-repeat;
-    filter: drop-shadow(0 0 1.5px rgba(10, 6, 16, .55));
-    transform-origin: 50% 0; transform: scaleY(0);
-    animation: lineDrip calc(1.1s * var(--tempo, 1)) cubic-bezier(.3, .6, .5, 1) forwards;
-  }
-  @keyframes lineDrip { 0% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
-  @media (prefers-reduced-motion: reduce) { .lineLayer b { animation: none; transform: none; } .lineLayer .lsheet.out { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .lineLayer .lsheet.out { transition: none; } }
   .multlayer .gmult[hidden] { display: none; }
   /* No z-index on .reel: the icons already paint above the numbers because #multLayer
      (z-index 0) comes before the reels in the DOM. Giving each reel its own stacking context
@@ -1796,13 +1787,13 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
     0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 213, 74, .9)) drop-shadow(0 0 14px rgba(255, 213, 74, .45)); }
     50%      { filter: drop-shadow(0 0 9px rgba(255, 213, 74, 1)) drop-shadow(0 0 28px rgba(255, 213, 74, .8)); }
   }
-  @keyframes escatglow {
-    0%, 100% { filter: drop-shadow(0 0 5px rgba(63, 224, 255, .9)) drop-shadow(0 0 14px rgba(63, 224, 255, .5)); }
-    50%      { filter: drop-shadow(0 0 9px rgba(63, 224, 255, 1)) drop-shadow(0 0 28px rgba(63, 224, 255, .85)); }
+  @keyframes escatglow {   /* (Broadway: the XFS's jukebox blue) */
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(53, 178, 255, .9)) drop-shadow(0 0 14px rgba(53, 178, 255, .5)); }
+    50%      { filter: drop-shadow(0 0 9px rgba(53, 178, 255, 1)) drop-shadow(0 0 28px rgba(53, 178, 255, .85)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .cell.scat img  { animation: none; filter: drop-shadow(0 0 7px rgba(255, 213, 74, .95)); }
-    .cell.escat img { animation: none; filter: drop-shadow(0 0 7px rgba(63, 224, 255, .95)); }
+    .cell.escat img { animation: none; filter: drop-shadow(0 0 7px rgba(53, 178, 255, .95)); }
     .cell.scatland img { animation: none !important; }
   }
   .cell.drop  { animation: drop .3s ease-out; }
@@ -1914,8 +1905,9 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   .cell.winhit img, .cell.winhit .rigin { filter: drop-shadow(0 0 12px rgba(255, 255, 255, .5)) drop-shadow(0 3px 5px rgba(0, 0, 0, .6)); }
   /* the neon tiers glow in their own colours while lit (tools/make_tier_glow.py): the tube's light
      close in, the halo's further out, round the moving parts themselves */
-  .cell.t1.winhit img, .cell.t1.winhit .rigin { filter: drop-shadow(0 0 1.5px rgb(255, 213, 74)) drop-shadow(0 0 5px rgba(255, 213, 74, .9)) drop-shadow(0 0 14px rgba(63, 224, 255, .9)); }
-  .cell.t2.winhit img, .cell.t2.winhit .rigin { filter: drop-shadow(0 0 1.5px rgb(255, 170, 90)) drop-shadow(0 0 5px rgba(255, 170, 90, .9)) drop-shadow(0 0 14px rgba(108, 36, 180, .9)); }
+  /* (Broadway: the premiums' light is marquee gold, never Power Outage's cyan / violet) */
+  .cell.t1.winhit img, .cell.t1.winhit .rigin { filter: drop-shadow(0 0 1.5px rgb(255, 222, 150)) drop-shadow(0 0 5px rgba(240, 178, 58, .9)) drop-shadow(0 0 14px rgba(240, 178, 58, .6)); }
+  .cell.t2.winhit img, .cell.t2.winhit .rigin { filter: drop-shadow(0 0 1.5px rgb(255, 214, 140)) drop-shadow(0 0 5px rgba(240, 178, 58, .8)) drop-shadow(0 0 14px rgba(196, 120, 40, .55)); }
   /* ...and the icon itself comes alive inside the punch: it lands squashed, springs up stretched
      and wobbles back to shape on its base, while its own win clip plays on its parts (rigPlay). */
   .cell.winhit .rigin, .cell.winhit .ico > img { animation: iconPop calc(.66s * var(--tempo, 1)) cubic-bezier(.3,.7,.4,1); transform-origin: 50% 88%; }
@@ -1944,59 +1936,81 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
      drawn out a little; both come to rest at the lit 1.2 */
   .cell.winhit.boom { animation: multiboomlit calc(.8s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.2,.9,.3,1.3); z-index: 2; }
   .cell.winhit.hit  { animation: winpop calc(1.05s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.25,.85,.35,1); }
+  /* Broadway: the Gold Record spins up under the spotlight - wound back, a fast turn that swells, a gold flash at the
+     top of it, a hair past and back - and settles at the lit size (one whole turn, so it ends upright). The keyframes
+     carry their own easings: the turn gathers speed and coasts in; the cell's own curve does not overshoot inside it */
   @keyframes multiboomlit {
-    0%   { transform: scale(1); }
-    32%  { transform: scale(1.55) rotate(-4deg); filter: brightness(1.7); }
-    55%  { transform: scale(1.12) rotate(2deg); filter: brightness(1.2); }
-    75%  { transform: scale(1.3) rotate(-1deg); }
-    100% { transform: scale(1.2); }
+    0%   { transform: scale(1) rotate(0deg); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+    14%  { transform: scale(.94) rotate(-18deg); filter: brightness(1); animation-timing-function: cubic-bezier(.55, 0, .8, .45); }
+    46%  { transform: scale(1.42) rotate(230deg); filter: brightness(1.3); animation-timing-function: linear; }
+    60%  { transform: scale(1.5) rotate(345deg); filter: brightness(1.75); animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+    78%  { transform: scale(1.15) rotate(366deg); filter: brightness(1.15); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+    100% { transform: scale(1.2) rotate(360deg); filter: none; }
   }
+  /* its gold flash, over the record as the turn tops out (the board draws the symbols in a canvas, which no filter
+     reaches): a burst of marquee-gold light, gone by the time it settles. Not on a phone (no extra layers there) */
+  html:not(.mob) .cell.winhit.boom::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 120%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none;
+    border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, rgba(255, 246, 214, .95) 0, rgba(240, 178, 58, .7) 24%, rgba(240, 178, 58, .22) 46%, rgba(240, 178, 58, 0) 66%);
+    animation: recFlash calc(.8s * var(--tempo, 1) / var(--multi-rate, 1)) linear both;
+  }
+  @keyframes recFlash { 0%, 40% { opacity: 0; transform: scale(.5); } 58% { opacity: .9; transform: scale(1.05); } 100% { opacity: 0; transform: scale(1.3); } }
+  @media (prefers-reduced-motion: reduce) { html:not(.mob) .cell.winhit.boom::after { animation: none; opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .cell.winhit, .cell.winhit.boom, .cell.winhit.hit, .cell.winhit .rigin, .cell.winhit .ico > img { animation: none; }
   }
-  /* The winning tile's light show (owner, 2026-11-03): a bloom of light in the tile's tier colour
-     pushed out from behind it with a ring of light, a sweep of light across the icon, a few
-     sparkle glints, then the glow breathing for as long as it is lit. Built once per cell
-     (winFx) and drawn only while .winhit; transform and opacity only, around and over the
-     symbol's own frames, never on them. */
-  .cell { --fxc: 255, 236, 190; }
-  .cell.t1 { --fxc: 140, 252, 84; }
-  .cell.t2 { --fxc: 255, 170, 90; }
+  /* The winning tile's light show (Broadway on Nashville, 2026-12-07 - was Power Outage's white-hot sparks and cyan
+     rings): a soft bloom in the tile's tier colour with a ring of marquee bulbs pushed out from it, a gold glint
+     sweeping across the icon, a few warm marquee twinkles blinking on it, then the glow breathing for as long as it
+     is lit. Tier colours: marquee gold for the premiums (H1-H7), warm silver for the lows, cream for anything else.
+     The board draws the symbols in a canvas under the reels, so this lies OVER the icon there: the bloom is kept
+     hollow (its light round the icon, not across its face). Built once per cell (winFx) and drawn only while
+     .winhit; transform and opacity only. */
+  .cell { --fxc: 244, 231, 201; }
+  .cell.high, .cell.t1, .cell.t2 { --fxc: 240, 178, 58; }
+  .cell.low { --fxc: 222, 228, 236; }
   .cell .wfxb, .cell .wfx { position: absolute; inset: 0; pointer-events: none; display: none; }
   .cell.winhit .wfxb, .cell.winhit .wfx { display: block; }
   .wfxb .bloom {
-    position: absolute; left: 50%; top: 50%; width: 108%; aspect-ratio: 1; translate: -50% -50%;
-    background: radial-gradient(circle, rgba(var(--fxc), .46) 0%, rgba(var(--fxc), .24) 26%, rgba(var(--fxc), .08) 46%, rgba(var(--fxc), 0) 66%);
+    position: absolute; left: 50%; top: 50%; width: 112%; aspect-ratio: 1; translate: -50% -50%;
+    background: radial-gradient(circle, rgba(var(--fxc), .1) 0%, rgba(var(--fxc), .16) 30%, rgba(var(--fxc), .3) 46%, rgba(var(--fxc), .1) 58%, rgba(var(--fxc), 0) 68%);
     opacity: 0;
     animation: wfxBloom calc(.7s * var(--tempo, 1)) cubic-bezier(.2, .8, .3, 1) both,
                wfxBreathe calc(1.4s * var(--tempo, 1)) ease-in-out calc(.7s * var(--tempo, 1)) infinite;
   }
-  .wfxb .ring {
-    position: absolute; left: 50%; top: 50%; width: 70%; aspect-ratio: 1; translate: -50% -50%;
-    border-radius: 50%; border: 2px solid rgba(var(--fxc), .85);
-    opacity: 0; animation: wfxRing calc(.5s * var(--tempo, 1)) cubic-bezier(.15, .7, .3, 1) both;
+  .wfxb .ring {   /* a ring of marquee bulbs: a round-dotted edge */
+    position: absolute; left: 50%; top: 50%; width: 72%; aspect-ratio: 1; translate: -50% -50%;
+    border-radius: 50%; border: 3px dotted rgba(var(--fxc), .95);
+    opacity: 0; animation: wfxRing calc(.56s * var(--tempo, 1)) cubic-bezier(.15, .7, .3, 1) both;
   }
   .wfx .shine { position: absolute; inset: 7% 9%; overflow: hidden; border-radius: 20%; }
-  .wfx .shine::before {
-    content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 42%;
-    background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .6) 50%, rgba(255, 255, 255, 0));
+  .wfx .shine::before {   /* the gold glint: a warm band with a bright gold edge, swept from upper left */
+    content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 38%;
+    background: linear-gradient(100deg, rgba(240, 178, 58, 0), rgba(240, 178, 58, .22) 38%, rgba(255, 240, 200, .62) 50%, rgba(240, 178, 58, .22) 62%, rgba(240, 178, 58, 0));
     transform: translateX(-130%) skewX(-16deg); opacity: 0;
     animation: wfxShine calc(.62s * var(--tempo, 1)) cubic-bezier(.4, 0, .3, 1) calc(.1s * var(--tempo, 1)) both;
   }
-  .wfx .spark {
+  .wfx .twk {   /* a marquee twinkle: a four-point star, cream at its heart and gold round it, blinking twice */
     position: absolute; left: var(--sx, 50%); top: var(--sy, 50%); width: 22px; height: 22px; margin: -11px 0 0 -11px;
-    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='7' fill='%23fff' fill-opacity='.14'/><circle cx='12' cy='12' r='4.5' fill='%23fff' fill-opacity='.3'/><path d='M12 0l1.6 10.4L24 12l-10.4 1.6L12 24l-1.6-10.4L0 12l10.4-1.6z' fill='%23fff'/></svg>") center / contain no-repeat;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='7' fill='%23f0b23a' fill-opacity='.22'/><circle cx='12' cy='12' r='4' fill='%23ffd98a' fill-opacity='.5'/><path d='M12 0l1.7 10.3L24 12l-10.3 1.7L12 24l-1.7-10.3L0 12l10.3-1.7z' fill='%23fff3d6'/></svg>") center / contain no-repeat;
     opacity: 0; transform: scale(0);
-    animation: wfxSpark calc(.7s * var(--tempo, 1)) ease-out calc(var(--sd, 0s) * var(--tempo, 1)) both;
+    animation: wfxTwinkle calc(.8s * var(--tempo, 1)) ease-out calc(var(--sd, 0s) * var(--tempo, 1)) both;
   }
   @keyframes wfxBloom  { 0% { opacity: 0; transform: scale(.35); } 30% { opacity: 1; transform: scale(1.06); } 100% { opacity: .6; transform: scale(.92); } }
   @keyframes wfxBreathe { 0%, 100% { opacity: .6; transform: scale(.92); } 50% { opacity: .95; transform: scale(1.03); } }
-  @keyframes wfxRing   { 0% { opacity: 0; transform: scale(.4); } 15% { opacity: 1; } 70% { opacity: .25; } 100% { opacity: 0; transform: scale(1.8); } }
+  @keyframes wfxRing   { 0% { opacity: 0; transform: scale(.4) rotate(0deg); } 15% { opacity: 1; } 70% { opacity: .3; } 100% { opacity: 0; transform: scale(1.7) rotate(24deg); } }
   @keyframes wfxShine  { 0% { opacity: 1; transform: translateX(-130%) skewX(-16deg); } 100% { opacity: 1; transform: translateX(330%) skewX(-16deg); } }
-  @keyframes wfxSpark  { 0% { opacity: 0; transform: scale(0) rotate(0deg); } 35% { opacity: 1; transform: scale(var(--ss, 1)) rotate(45deg); } 100% { opacity: 0; transform: scale(0) rotate(100deg); } }
+  @keyframes wfxTwinkle {
+    0%   { opacity: 0; transform: scale(0) rotate(0deg); }
+    22%  { opacity: 1; transform: scale(var(--ss, 1)) rotate(20deg); }
+    40%  { opacity: .55; transform: scale(calc(var(--ss, 1) * .45)) rotate(30deg); }
+    58%  { opacity: 1; transform: scale(calc(var(--ss, 1) * .85)) rotate(40deg); }
+    100% { opacity: 0; transform: scale(0) rotate(70deg); }
+  }
   @media (prefers-reduced-motion: reduce) {
     .wfxb .bloom { animation: none; opacity: .6; }
-    .wfxb .ring, .wfx .shine::before, .wfx .spark { animation: none; opacity: 0; }
+    .wfxb .ring, .wfx .shine::before, .wfx .twk { animation: none; opacity: 0; }
   }
   /* the win chip - the cluster's amount (and its multiplier, when it has one) punched over
      the cluster's middle tile while the cluster is lit. placeWinChip() sets left/top from the
@@ -2035,7 +2049,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   /* the multiplier slamming onto the figure */
   .winpop .wpx {
     display: inline-block; font-size: .72em; color: #fff;
-    text-shadow: 0 0 6px rgba(255, 255, 255, .9), 0 0 16px rgba(63, 224, 255, .9), 0 3px 0 rgba(0, 0, 0, .5);
+    text-shadow: 0 0 6px rgba(255, 246, 214, .9), 0 0 16px rgba(240, 178, 58, .9), 0 3px 0 rgba(0, 0, 0, .5);   /* (Broadway: a gold slam, not cyan) */
     animation: winAmtSlam calc(.34s * var(--tempo, 1)) cubic-bezier(.5, 0, .8, .4) both;
   }
   .winpop.off { animation: winAmtOff calc(1.7s * var(--tempo, 1)) cubic-bezier(.3, .2, .6, 1) both; }
@@ -2140,7 +2154,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   .banner .big {
     font-family: var(--disp); font-size: 42px; text-transform: uppercase; line-height: 1.05;
     color: #fff; text-wrap: balance;
-    text-shadow: 0 4px 0 rgba(0,0,0,.75), 0 0 22px rgba(0,0,0,.9), 0 0 30px rgba(63, 224, 255,.85);
+    text-shadow: 0 4px 0 rgba(0,0,0,.75), 0 0 22px rgba(0,0,0,.9), 0 0 30px rgba(240, 178, 58, .85);
   }
   .banner .sub2 {
     font-family: var(--mono); font-size: 16px; margin-top: 10px; color: var(--ink);
@@ -2184,7 +2198,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
      plate wanders slightly on a random path of its own (hoverWin, started at boot); the jumps
      are on scale, so the two never fight. */
   #fsCard { display: none; --acc: #FFD54A; --glow: 255, 213, 74; text-align: center; }
-  #fsCard.x { --acc: #3FE0FF; --glow: 63, 224, 255; }
+  #fsCard.x { --acc: #35B2FF; --glow: 53, 178, 255; }   /* XFS: jukebox blue */
   #fsCard.on { display: block; animation: fsIn .62s cubic-bezier(.2, 1.35, .35, 1) .35s both; }
   #fsCard.leaving { animation: fsOut .36s cubic-bezier(.5, 0, .9, .5) forwards; }
   @keyframes fsIn { 0% { translate: 0 70px; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
@@ -3248,7 +3262,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
      stars and the fog back on top and keeping them alive. No graffiti tag, neon tube or drips, no lean. */
   :root {
     --scene-yaw: 0deg; --wall-scale: cover;
-    --spray: #FF9A3C; --spray-deep: #22305A; --gold: #FFD54A; --fs-green: #FFD54A; --fs-purple: #3FE0FF;
+    --spray: #FF9A3C; --spray-deep: #22305A; --gold: #FFD54A; --fs-green: #FFD54A; --fs-purple: #35B2FF;
     --hud-on: #FFD54A; --hud-fill: rgba(16, 22, 48, .88); --hud-soft: #c9d4ee; --hud-ink: #fbf8ee;
   }
   #walltag, .tagfx, #wallpaint, #walllight { display: none !important; }
@@ -3374,10 +3388,10 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   .board { margin: calc(0.170 * var(--bh, 781px)) calc(0.125 * var(--bw, 963px)) calc(0.165 * var(--bh, 781px)) calc(0.125 * var(--bw, 963px)); }
   @media (max-width: 1100px) and (orientation: portrait) { .board { margin-left: calc(0.080 * var(--bw, 963px)); } }
   #candleflame { display: none !important; }
-  /* the spirit wisps that conjure a Multi's value (voodooReveal) */
+  /* the motes that gather a Gold Record's value (voodooReveal): marquee-gold glints (Broadway; were cyan wisps) */
   .spraylayer .swisp {
     width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(220, 248, 255, .95) 0, rgba(63, 224, 255, .7) 35%, rgba(63, 224, 255, 0) 70%);
+    background: radial-gradient(circle, rgba(255, 246, 214, .95) 0, rgba(240, 178, 58, .7) 35%, rgba(240, 178, 58, 0) 70%);
     mix-blend-mode: screen;
   }
 
@@ -3392,18 +3406,6 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
     animation: scatland calc(.7s * var(--tempo, 1)) cubic-bezier(.25,.85,.35,1) !important;   /* the landing punch, no glow */
   }
   .cell .tglows { display: none !important; }   /* the graffiti build's neon tier glows were traced from the old icons */
-  /* the win line's runs of paint are spirit wisps now: a small green glow that rises off the thread and fades */
-  .lineLayer b {
-    width: 9px !important; height: 9px !important; margin: -4.5px 0 0 -4.5px !important; border-radius: 50%;
-    background: radial-gradient(circle, rgba(235,255,225,.95) 0, rgba(63,224,255,.75) 40%, rgba(63,224,255,0) 72%) !important;
-    filter: none !important; mix-blend-mode: screen;
-    animation: lineWisp calc(1.2s * var(--tempo, 1)) cubic-bezier(.3, .5, .4, 1) forwards !important;
-  }
-  @keyframes lineWisp {
-    0%   { transform: translate(0, 0) scale(.4); opacity: 0; }
-    25%  { opacity: 1; }
-    100% { transform: translate(calc(var(--len, 16px) * .3), calc(var(--len, 16px) * -1.8)) scale(1.3); opacity: 0; }
-  }
   /* Multi values in voodoo numerals (vNum: one glyph picture a character) with a stitched voodoo border */
   .vg { display: inline-block; height: 1em; background: center / contain no-repeat; vertical-align: bottom; margin: 0 -.035em; }
   .multlayer .gmult { font-size: calc(32px * var(--shrink, 1)); text-shadow: none; }
@@ -3614,13 +3616,13 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   /* owner pass 3: the multiplier values ARE their colour - the numerals filled with the value's heat colour (green ->
      red -> purple for the max wins: heatHue), their black outline, shade and shine kept (vnum_ink.py) - and they glow
      only slightly, from the lettering itself: nothing underneath them */
-  .vg { --vg-fill: linear-gradient(color-mix(in srgb, var(--heat, #3FE0FF) 55%, #fff), var(--heat, #3FE0FF) 48%,
-      color-mix(in srgb, var(--heat, #3FE0FF) 72%, #000));
+  .vg { --vg-fill: linear-gradient(color-mix(in srgb, var(--heat, #F0B23A) 55%, #fff), var(--heat, #F0B23A) 48%,
+      color-mix(in srgb, var(--heat, #F0B23A) 72%, #000));
     background-size: contain, 100% 100% !important; background-position: center !important; background-repeat: no-repeat !important;
     -webkit-mask: var(--vgm) center / contain no-repeat; mask: var(--vgm) center / contain no-repeat; }
   .multlayer .gmult::before { display: none !important; }
-  .multlayer .gmult { filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--heat, #3FE0FF) 85%, #fff))
-      drop-shadow(0 0 4px color-mix(in srgb, var(--heat, #3FE0FF) 55%, transparent)); }
+  .multlayer .gmult { filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--heat, #F0B23A) 85%, #fff))
+      drop-shadow(0 0 4px color-mix(in srgb, var(--heat, #F0B23A) 55%, transparent)); }
   .cell.booster .multface .mv .vg { animation: vgWave 1.8s ease-in-out infinite; }
   .cell.booster .multface .mv .vg:nth-child(2) { animation-delay: -.15s; }
   .cell.booster .multface .mv .vg:nth-child(3) { animation-delay: -.3s; }
@@ -3631,15 +3633,18 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   @keyframes vgWave { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10%; } }
   /* the Surge's own value: just its coloured numerals with the same slight glow (no ring, no plate, no shadow) */
   .cell.booster .multface .mv { background: none !important;
-    filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--heat, #3FE0FF) 85%, #fff))
-      drop-shadow(0 0 4px color-mix(in srgb, var(--heat, #3FE0FF) 55%, transparent)) !important;
+    filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--heat, #F0B23A) 85%, #fff))
+      drop-shadow(0 0 4px color-mix(in srgb, var(--heat, #F0B23A) 55%, transparent)) !important;
     animation: mvPulse 1.1s ease-in-out infinite alternate; }
   @keyframes mvPulse { from { scale: .96; } to { scale: 1.06; } }
-  .fbox .fmult { filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--heat, #3FE0FF) 85%, #fff)); }
+  .fbox .fmult { filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--heat, #F0B23A) 85%, #fff)); }
   @media (prefers-reduced-motion: reduce) { .multlayer .gmult::before, .multlayer .gmult .vg, .cell.booster .multface .mv,
     .cell.booster .multface .mv .vg, .bonusbtn::after { animation: none; } }
   /* the Xtreme Bonus's red emergency room: on its intro screen and on phones too */
   .bonusintro.x .wall { background-image: url("assets/bonus_wall_xtreme.webp") !important; }
+  /* desktop: the fireworks show's still screened over the rooftop (behind the board bgscene.js plays the live loop) */
+  html:not(.mob) .bonusintro.x .wall { background-image: url("assets/bg/xtreme_fireworks.webp"), url("assets/bonus_wall_xtreme.webp") !important;
+    background-blend-mode: screen, normal; }
   html.mob body.xtreme #bgwall { background-image: url("assets/mobile/bg_portrait_xtreme.webp") !important; }
   html.mob body.xtreme .bonusintro.x .wall { background-image: url("assets/mobile/bg_portrait_xtreme.webp") !important; }
   @media (orientation: landscape) {
@@ -3707,28 +3712,21 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
      white, so the black-outlined numerals read on the dark board and through the symbols in front of them), the same
      slight glow off the lettering, and slightly see-through - more so behind a symbol than in an open cell */
   .multlayer .gmult, .cell.booster .multface .mv, .fbox .fmult {
-    --ol: max(1.3px, .036em); --rim: color-mix(in srgb, var(--heat, #3FE0FF) 28%, #fff); }
+    --ol: max(1.3px, .036em); --rim: color-mix(in srgb, var(--heat, #F0B23A) 28%, #fff); }
   .multlayer .gmult { opacity: .62;
     filter: drop-shadow(var(--ol) 0 0 var(--rim)) drop-shadow(calc(-1 * var(--ol)) 0 0 var(--rim))
       drop-shadow(0 var(--ol) 0 var(--rim)) drop-shadow(0 calc(-1 * var(--ol)) 0 var(--rim))
-      drop-shadow(0 0 4px color-mix(in srgb, var(--heat, #3FE0FF) 60%, transparent)); }
+      drop-shadow(0 0 4px color-mix(in srgb, var(--heat, #F0B23A) 60%, transparent)); }
   .multlayer .gmult.bare:not(.gone) { opacity: .86; }
   .cell.booster .multface .mv { opacity: .92;
     filter: drop-shadow(var(--ol) 0 0 var(--rim)) drop-shadow(calc(-1 * var(--ol)) 0 0 var(--rim))
       drop-shadow(0 var(--ol) 0 var(--rim)) drop-shadow(0 calc(-1 * var(--ol)) 0 var(--rim))
-      drop-shadow(0 0 4px color-mix(in srgb, var(--heat, #3FE0FF) 60%, transparent)) !important; }
+      drop-shadow(0 0 4px color-mix(in srgb, var(--heat, #F0B23A) 60%, transparent)) !important; }
   .fbox .fmult { filter: drop-shadow(var(--ol) 0 0 var(--rim)) drop-shadow(calc(-1 * var(--ol)) 0 0 var(--rim))
       drop-shadow(0 var(--ol) 0 var(--rim)) drop-shadow(0 calc(-1 * var(--ol)) 0 var(--rim)); }
   html.mob .multlayer .gmult {   /* phones: the keyline without the blurred glow */
     filter: drop-shadow(var(--ol) 0 0 var(--rim)) drop-shadow(calc(-1 * var(--ol)) 0 0 var(--rim))
       drop-shadow(0 var(--ol) 0 var(--rim)) drop-shadow(0 calc(-1 * var(--ol)) 0 var(--rim)); }
-  /* the win line's sparks: thrown from each symbol the arc earths through (drawWinLine sets --dx / --dy) */
-  .lineLayer b { width: 5px !important; height: 5px !important; margin: -2.5px 0 0 -2.5px !important; border-radius: 50%;
-    background: radial-gradient(circle, #fff 0, rgba(150, 238, 255, .95) 42%, rgba(63, 224, 255, 0) 74%) !important;
-    filter: none !important; mix-blend-mode: screen; transform: none;
-    animation: lineSpark calc(.5s * var(--tempo, 1)) cubic-bezier(.15, .6, .35, 1) forwards !important; }
-  @keyframes lineSpark { 0% { translate: 0 0; scale: 1.7; opacity: 1; } 70% { opacity: 1; }
-    100% { translate: var(--dx, 0px) var(--dy, 16px); scale: .35; opacity: 0; } }
   /* ---- engine review, 2026-11-20: one scroll direction only ---- */
   /* the rules, replay and error panels scroll up and down, never sideways: nothing in them may be wider than the
      panel (Engine saw a sideways scrollbar on a 300 px phone - the Game Modes table ran past the panel). The tables'
@@ -3764,8 +3762,6 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
      !important, so the phone tier's blanket "filter: none" lost to them) */
   html.mob .cell.booster .multface .mv { filter: none !important; animation: none !important; }
   html.mob .cell.booster .multface .mv .vg { animation: none !important; }
-  /* the win line throws no sparks on a phone (drawWinLine makes none there) */
-  html.mob .lineLayer b { display: none !important; }
   /* (bonus crashes, Engine 2026-11-20 second test) the board itself never animates on a phone. WebKit does not zoom
      viewport units, so the phone's zoom fit falls back to transform: scale(~.33) there and any animating element is a
      GPU layer at its LAYOUT size x DPR^2 - the board is 980 x 810 layout px = 29 MB, and everything drawn over it
@@ -3970,7 +3966,7 @@ if (window.MOBART) (() => {
         addEventListener("bgpower", () => { if (!busy) play([[110, 0], [80, 1], [110, 0], [80, 1], [90, 0], [60, 1]]); });
       } else if (sign.parentNode) sign.style.setProperty("--ge", 1);
       // the Xtreme Bonus's rooftop is fetched while the base game plays, so it is there the moment the bonus lands
-      if (!window.MOBILE) setTimeout(() => { new Image().src = "assets/bonus_wall_xtreme.webp"; }, 8000); }
+      if (!window.MOBILE) setTimeout(() => { new Image().src = "assets/bonus_wall_xtreme.webp"; new Image().src = "assets/bg/xtreme_fireworks.webp"; }, 8000); }
     </script>
     <div class="ticker" id="ticker"></div>
     <div class="banner" id="banner"><div class="big" id="bannerBig"></div><div class="sub2" id="bannerSub"></div><img id="bannerMural" class="muralimg" alt=""></div>
@@ -4134,6 +4130,7 @@ if (window.MOBART) (() => {
 <script src="candleflame.js"></script>
 <script src="boardgl.js"></script>
 <script src="hudfit.js"></script>
+<script src="winstring.js"></script>
 <script>
 "use strict";
 
@@ -4537,6 +4534,10 @@ const SYMF = { man: null, density: "d16", sheets: new Map(), k: 1 };   // sheets
 const SYM_HOLD = ["land", "idle"];
 const SYM_HOLD_HEADROOM = window.MOBILE ? 1 : 1.1;   // (the mobile tier: frames at exactly the size the phone shows them)
 const CLIP_OF = { drop: "land", win: "hit" };   // the board's own names for the moments, and the clips that play
+// (v3 rigs) only the Gold Record has its own Multi clip, and every symbol has an "appear" (an Encore flip); a symbol
+// without the one asked for plays its stand-in: a powered neighbour its win, a flip its landing
+const CLIP_FALLBACK = { multi: "hit", appear: "land" };
+const symClip = (m, clip) => m && !m.clips[clip] && CLIP_FALLBACK[clip] && m.clips[CLIP_FALLBACK[clip]] ? CLIP_FALLBACK[clip] : clip;
 let symReady = null;
 // The hit, Multi and idle clips (the bulk of the symbol download: 24-63 MB by screen) stream in AFTER the loading
 // screen (owner, 2026-11-16: "the loading screen ... takes forever"): it waits for the landings only, and these
@@ -4650,7 +4651,7 @@ function loadSymFrames() {
     if (SYM_DEMAND) { SYMF.rest = Promise.resolve(); return ids.length > 0; }   // (the rest come as the rounds ask for them)
     SYMF.rest = (async () => {
       await symRestGate;
-      for (const clip of ["hit", "multi"]) await Promise.all(ids.map(id => symSheet(id, clip).catch(() => {})));
+      for (const clip of ["hit", "multi"]) await Promise.all(ids.map(id => symSheet(id, symClip(man.symbols[id], clip)).catch(() => {})));
     })();
     SYMF.rest.then(() => Promise.all(ids.map(id => symSheet(id, "idle").catch(() => {}))));
     return ids.length > 0;
@@ -4754,7 +4755,7 @@ function winClipMs(cells, clip = "hit") {
   if (REDUCED_MOTION) return 0;
   let ms = 0;
   for (const cell of cells) {
-    const el = rigOf(cell), c = el && el._m.clips[clip];
+    const el = rigOf(cell), c = el && el._m.clips[symClip(el._m, clip)];
     if (c) ms = Math.max(ms, c.frames / c.fps * 1000);
   }
   return ms;
@@ -4765,7 +4766,7 @@ function winClipMs(cells, clip = "hit") {
 function rigPlay(cell, clip, { loop = false, speed = 1 } = {}) {
   const el = rigOf(cell);
   if (!el || REDUCED_MOTION) return null;
-  clip = CLIP_OF[clip] || clip;
+  clip = symClip(el._m, CLIP_OF[clip] || clip);
   const c = el._m.clips[clip], s = SYMF.sheets.get(el._name + "_" + clip);
   if (!c || !s || !s.ok) { if (c && !s && !(SYM_DEMAND && clip === "idle")) symSheet(el._name, clip).catch(() => {}); return null; }
   s.used = performance.now();
@@ -4834,7 +4835,7 @@ function symSpin(evs, i) {
     if (j > i && e.type === "reveal") break;
     if (e.type === "winInfo") for (const w of e.wins || []) { const n = symWinName(w); if (n && SYMF.man && SYMF.man.symbols[n]) want.add(n); }
   }
-  symDropAll(["hit", "multi"], new Set([...want].map(n => n + "_hit")));
+  symDropAll(["hit", "multi", "appear"], new Set([...want].map(n => n + "_hit")));
   symDropAll(["idle"], new Set([...SYM_ALWAYS].map(n => n + "_idle")));   // (an idle that was playing as the round began)
   hexKitTrim(want);
   for (const n of want) symSheet(n, "hit").catch(() => {});
@@ -4848,7 +4849,7 @@ function symKeep(evs, i) {
     const e = evs[j];
     if (e.type === "reveal") break;
     if (e.type === "winInfo") for (const w of e.wins || []) { const n = symWinName(w); if (n) keep.add(n + "_hit"); }
-    if (e.type === "booster" && same) for (const b of e.boosters || []) for (const p of [b, ...(b.cells || [])]) { const n = symNameAt(p); if (n) keep.add(n + "_multi"); }
+    if (e.type === "booster" && same) for (const b of e.boosters || []) for (const p of [b, ...(b.cells || [])]) { const n = symNameAt(p); if (n) keep.add(n + "_" + symClip(SYMF.man && SYMF.man.symbols[n], "multi")); }
     if (e.type === "tumbleBoard") same = false;
   }
   symDropAll(["hit", "multi"], keep);
@@ -4863,12 +4864,12 @@ function symBoard(evs, i) {
     if (e.type === "booster") for (const b of e.boosters || []) for (const p of [b, ...(b.cells || [])]) { const n = symNameAt(p); if (n) multi.add(n); }
     if (e.type === "tumbleBoard") { for (const p of e.explodingSymbols || []) { const n = symNameAt(p); if (n) hex.add(n); } break; }
   }
-  for (const n of multi) symSheet(n, "multi").catch(() => {});
+  for (const n of multi) symSheet(n, symClip(SYMF.man && SYMF.man.symbols[n], "multi")).catch(() => {});
   hexKitTrim(hex);   // only the next tumble's dissolves are held (one still playing stays until it is done)
   hexKitWarm(hex);
 }
 function symRoundEnd() {
-  symDropAll(["hit", "multi"]);
+  symDropAll(["hit", "multi", "appear"]);
   hexKitTrim(new Set());
   // a bonus symbol's loop goes with it (one still on the board is playing it, so it stays)
   for (const n of SYM_ALWAYS) symDrop(n + "_idle");
@@ -4878,8 +4879,8 @@ async function symClipsIn(cells, clip, ms = 900) {
   if (!SYM_DEMAND || REDUCED_MOTION) return;
   const ps = [];
   for (const cell of cells) {
-    const el = rigOf(cell), s = el && el._m.clips[clip] ? SYMF.sheets.get(el._name + "_" + clip) : null;
-    if (el && el._m.clips[clip] && !(s && s.ok)) ps.push(symSheet(el._name, clip).catch(() => {}));
+    const el = rigOf(cell), cl = el && symClip(el._m, clip), s = el && el._m.clips[cl] ? SYMF.sheets.get(el._name + "_" + cl) : null;
+    if (el && el._m.clips[cl] && !(s && s.ok)) ps.push(symSheet(el._name, cl).catch(() => {}));
   }
   if (ps.length) await Promise.race([Promise.all(ps), new Promise(r => setTimeout(r, state.skip ? ms / 3 : ms))]);
 }
@@ -5383,12 +5384,35 @@ function cellCentre(r, y) {   // the cell's resting spot inside the board, by la
 // only drawImage calls and a few strokes: a 30-tile cluster bursts without a stall.
 const BURST_AT = 260;     // ms into cellExplode, at tempo 1: the top of the strain (52%)
 const BURST_SWELL = 1.3;  // how big the tile has swollen by then: its pieces start that size
-const BURST_PX = 240;     // the pieces are cut with the icon this many px across (a tile is ~100 css px, at 2x DPR)
+const BURST_PX = window.MOBILE ? 150 : 240;   // the pieces are cut with the icon this many px across (a tile is ~100 css px, at 2x DPR; a phone shows it ~110 device px)
 // the light each symbol bursts in: its own colour; the grey ones take their tier's neon, or white
 const BURST_COLOUR = {
   H1: "#FFC23A", H2: "#FF3FA4", H3: "#FFB04A", H4: "#FF6A3A", H5: "#FF5A2A", H6: "#FF3B3B", H7: "#FFF0C8",   // Broadway: each symbol's own neon
-  L1: "#FFC23A", L3: "#FF4A5A", L4: "#7FC8FF", M: "#FFD45A", BS: "#FF3FA4", ES: "#2FA8FF",
+  L1: "#FFC23A", L3: "#FF4A5A", L4: "#7FC8FF", M: "#E8A25A", M2: "#E4ECF4", M3: "#FFD45A", M4: "#DCE6FF", M5: "#BFF4FF",
+  BS: "#FF3FA4", ES: "#2FA8FF",
 };
+// Broadway v3: how a winner breaks. No electric short any more (Power Outage's white-hot buzz, yellow orb and cyan
+// ring): the tile strains, then tears into ink-edged pieces and throws its OWN bits - drawn in the symbols' ink and
+// palette (art/fx3 -> assets/fx3) - the crooner's rhinestones and notes, the bachelorette's confetti, the fiddler's
+// hay and a snapped string, the bull's hay and dust, the hot chicken's crumbs, sauce and a pickle... in a flash and a
+// ring of its own colour round a cream core.
+const SYM_BREAK = true;
+const BREAK_BITS = {
+  H1: ["rhinestone", "note", "note_gold"], H2: ["confetti_pink", "star_pink", "confetti_blue", "confetti_gold"],
+  H3: ["hay", "note2", "string"], H4: ["hay", "puff", "hay"], H5: ["crumb", "sauce", "pickle", "crumb_bread", "flame"],
+  H6: ["rhinestone", "spark_gold", "star"], H7: ["note", "string", "splinter", "note2"],
+  L1: ["spark_gold", "twinkle_gold"], L3: ["note", "spark_gold"], L4: ["note", "spring", "nut", "steam"],
+  M: ["spark_gold", "twinkle_gold", "note_gold"], M2: ["spark_gold", "twinkle_gold", "note"], M3: ["spark_gold", "twinkle_gold", "note_gold"],
+  M4: ["spark_gold", "twinkle_gold", "note"], M5: ["spark_gold", "twinkle_gold", "star"],
+  BS: ["star", "twinkle_gold", "confetti_pink"], ES: ["bubble_blue", "note", "confetti_blue"],
+};
+const fxBits = {};
+function fxBit(n) {
+  let im = fxBits[n];
+  if (!im) { im = fxBits[n] = new Image(); im.decoding = "async"; im.src = `assets/fx3/${n}.webp`; }
+  return im;
+}
+const warmBreakBits = () => { if (SYM_BREAK && !REDUCED_MOTION) for (const l of Object.values(BREAK_BITS)) l.forEach(fxBit); };
 const burstKits = {}, glowSprites = {};
 let smokeSprite = null, bursts = [], burstRaf = 0, burstLast = 0;
 // the part of a polygon nearer to a than to b (cut along their bisector)
@@ -5434,9 +5458,10 @@ function burstKit(name, img, upTo = 3) {
       g.translate(-x0, -y0);
       g.beginPath(); poly.forEach(([x, y], q) => q ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath();
       g.save(); g.clip(); g.drawImage(img, 0, 0, w, h); g.restore();
-      // the torn edge shows the vinyl's white - stroked over the piece's own pixels only
+      // the torn edge: an ink line like the drawing's own outline (Broadway v3; it was the vinyl's white),
+      // stroked over the piece's own pixels only
       g.globalCompositeOperation = "source-atop";
-      g.lineWidth = BURST_PX * .02; g.strokeStyle = "rgba(255, 255, 255, .95)"; g.stroke();
+      g.lineWidth = BURST_PX * (SYM_BREAK ? .024 : .02); g.strokeStyle = SYM_BREAK ? "rgba(28, 20, 17, .96)" : "rgba(255, 255, 255, .95)"; g.stroke();
       const a = g.getImageData(0, 0, cw, ch).data;
       let on = 0;
       for (let p = 3; p < a.length; p += 16) if (a[p] > 40) on++;
@@ -5451,16 +5476,38 @@ function burstKit(name, img, upTo = 3) {
 // loaded, so the first time a symbol bursts the frame is not held up cutting 30-odd pieces
 function warmBursts() {
   if (REDUCED_MOTION) return;
-  const jobs = Object.keys(FLAT).flatMap(name => [1, 2, 3].map(upTo => [name, upTo]));
+  const jobs = Object.keys(FLAT).flatMap(name => (window.MOBILE ? [1] : [1, 2, 3]).map(upTo => [name, upTo]));   // (a phone: one way of tearing each, ~1 MB in all)
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 3000 }) : f => setTimeout(f, 250);
   const next = () => {
     const job = jobs.shift();
     if (!job) return;
     const img = FLAT[job[0]];
-    if (img.complete && img.naturalWidth) burstKit(job[0], img, job[1]);
+    if (img.complete && img.naturalWidth) warmDraw(burstKit(job[0], img, job[1]).variants[job[1] - 1], job[0]);
     idle(next);
   };
   idle(next);
+}
+// ... and each new way drawn once, too faint to matter, into a throwaway canvas the GPU is made to finish (one pixel
+// read back), with the symbol's glow, bits and strokes: the GPU takes its copy of every piece and builds its shaders
+// in these idle moments, not in the frame of the first break after load (Broadway v3, measured 2026-12-07: a 25-tile
+// break's worst frame 190 ms cold -> ~45 ms; a few ms of idle work a job)
+function warmDraw(pieces, name) {
+  if (!pieces || GFX.low) return;
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = gfxCtx(c);
+  if (!g) return;
+  g.globalAlpha = .01;
+  g.setTransform(.9, .2, -.2, .9, 4, 4);
+  for (const pc of pieces) g.drawImage(pc.c, -1, -1, 2, 2);
+  if (SYM_BREAK) for (const n of BREAK_BITS[name] || []) { const im = fxBit(n); if (im.complete && im.naturalWidth) g.drawImage(im, -1, -1); }
+  g.fillRect(-1, -1, 2, 2);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.lineWidth = 3;
+  g.drawImage(glowSprite(BURST_COLOUR[name] || "#ffffff"), 0, 0, 2, 2);
+  g.drawImage(smokePuff(), 0, 0, 2, 2);
+  g.beginPath(); g.arc(8, 8, 5, 0, Math.PI * 2); g.stroke();
+  try { g.getImageData(0, 0, 1, 1); } catch (e) { /* (a lost canvas: the warm is only a head start) */ }
+  c.width = c.height = 0;
 }
 /* ---------- motion blur ---------- */
 // What a falling tile leaves behind it: its icon smeared up the way it came, made here from its flat
@@ -5541,7 +5588,7 @@ function glowSprite(col) {
   const g = gfxCtx(c);
   if (!g) return (glowSprites[col] = c);   // (the safety net) drawn as nothing
   const rgb = rgbOf(col), gr = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-  gr.addColorStop(0, "rgba(255, 255, 255, 1)"); gr.addColorStop(.12, "rgba(255, 255, 255, .8)");
+  gr.addColorStop(0, "rgba(255, 246, 224, 1)"); gr.addColorStop(.12, "rgba(255, 240, 210, .8)");   // a warm cream heart (stage light, not a short)
   gr.addColorStop(.3, `rgba(${rgb}, .55)`); gr.addColorStop(.55, `rgba(${rgb}, .12)`); gr.addColorStop(1, `rgba(${rgb}, 0)`);
   g.fillStyle = gr; g.fillRect(0, 0, S, S);
   return (glowSprites[col] = c);
@@ -5663,7 +5710,7 @@ function warmHexKits() {
 }
 // (SYM_DEMAND) cut these symbols' dissolves ahead, one per task
 function hexKitWarm(names) {
-  if (!VOODOO || REDUCED_MOTION) return;
+  if (!VOODOO || SYM_BREAK || REDUCED_MOTION) return;
   [...names].reduce((p, n) => p.then(() => { const im = FLAT[n]; if (im && im.complete && im.naturalWidth) hexKit(im); return nextTask(); }), Promise.resolve());
 }
 // (SYM_DEMAND) let every dissolve go but these symbols' (and the spirit's), unless one is on the board now
@@ -5684,7 +5731,7 @@ function hexKitTrim(keep) {
 }
 // what the round draws for the first time - the dissolves and the motion blur - made once, before play
 let fxReady = null;
-const warmFX = () => fxReady || (fxReady = Promise.all([VOODOO ? warmHexKits() : null, makeSmears()]).catch(() => {}));
+const warmFX = () => fxReady || (fxReady = Promise.all([VOODOO && !SYM_BREAK ? warmHexKits() : null, makeSmears(), warmBreakBits()]).catch(() => {}));
 function hexIcon(m) {
   const { pic, img, c, drawW } = m, t = tempo(), now = performance.now();
   const kit = hexKit(img);
@@ -5752,12 +5799,12 @@ function drawHexLight(ctx, b, now) {
 function burstIcon(m) {
   if (!m) return;
   // Voodoo on Bourbon: no icon pops or shatters - every one is hexed into its ghost and green mist (owner, 2026-11-08)
-  if (VOODOO && !REDUCED_MOTION && hexIcon(m)) return;
+  if (VOODOO && !SYM_BREAK && !REDUCED_MOTION && hexIcon(m)) return;
   const { pic, name, img, c, drawW } = m, t = tempo(), now = performance.now();
-  const kit = burstKit(name || "?", img), col = BURST_COLOUR[name] || "#ffffff";
+  const kit = burstKit(name || "?", img, window.MOBILE ? 1 : 3), col = BURST_COLOUR[name] || "#ffffff";
   // it heats up while it strains (drawn from now on), and blows at the top of the strain
   const b = { from: now, born: now + BURST_AT * t, t, x: c.x, y: c.y, W: c.w, col, rgb: rgbOf(col), glow: glowSprite(col),
-              pieces: null, sparks: [], flecks: [], puffs: [] };
+              name, pieces: null, sparks: [], flecks: [], puffs: [], bits: [] };
   bursts.push(b);
   if (!burstRaf) burstRaf = requestAnimationFrame(burstStep);
   setTimeout(() => {
@@ -5776,12 +5823,23 @@ function blow(b, variant, f) {
       vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - W * .07 / t, rot: 0, vrot: (Math.random() - .5) * .34 / t,
       flip: Math.random() * 6.3, vflip: (.1 + Math.random() * .2) / t, life: (600 + Math.random() * 250) * t };
   });
-  b.sparks = Array.from({ length: mob ? 5 : crowd ? 8 : 14 }, () => {
+  // its own bits: thrown up and out, tumbling, falling back under gravity (fewer in a crowd and on a phone)
+  const kinds = SYM_BREAK && BREAK_BITS[b.name];
+  if (kinds) {
+    const nb = Math.max(2, Math.round((mob ? 3 : crowd ? 5 : 8) * (window.MOBILE ? .6 : 1)));
+    b.bits = Array.from({ length: nb }, (_, i) => {
+      const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.5, sp = W * (.06 + Math.random() * .1) / t;
+      return { im: fxBit(kinds[i % kinds.length]), x: b.x + (Math.random() - .5) * W * .25, y: b.y + (Math.random() - .5) * W * .2,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - W * .03 / t, s: W * (.17 + Math.random() * .1), rot: (Math.random() - .5) * 1.2,
+        vrot: (Math.random() - .5) * .16 / t, life: (650 + Math.random() * 300) * t };
+    });
+  }
+  b.sparks = Array.from({ length: kinds ? (mob ? 3 : crowd ? 5 : 8) : (mob ? 5 : crowd ? 8 : 14) }, () => {
     const a = Math.random() * Math.PI * 2, sp = W * (.13 + Math.random() * .2) / t;
     return { x: b.x + Math.cos(a) * W * .12, y: b.y + Math.sin(a) * W * .12, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
       life: (200 + Math.random() * 220) * t };
   });
-  b.flecks = Array.from({ length: mob ? 2 : crowd ? 5 : 10 }, () => {
+  b.flecks = Array.from({ length: kinds ? (mob ? 1 : crowd ? 3 : 5) : (mob ? 2 : crowd ? 5 : 10) }, () => {
     const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.6, sp = W * (.05 + Math.random() * .1) / t;
     return { x: b.x + (Math.random() - .5) * W * .3, y: b.y + (Math.random() - .5) * W * .3, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
       s: W * (.022 + Math.random() * .03), white: Math.random() < .55, rot: Math.random() * 6.3, vrot: (Math.random() - .5) * .5 / t,
@@ -5852,6 +5910,19 @@ function burstStep() {
       ctx.setTransform(co * sx, si * sx, -si * sc, co * sc, sh.x * D, sh.y * D);
       ctx.drawImage(sh.c, -sh.w / 2, -sh.h / 2, sh.w, sh.h);
     }
+    // its own bits, over its pieces: they pop up out of it and fall back, turning
+    for (const bt of b.bits) {
+      if (age > bt.life || !(bt.im.complete && bt.im.naturalWidth)) continue;
+      const drag = Math.pow(.95, dt);
+      bt.x += bt.vx * dt; bt.y += bt.vy * dt;
+      bt.vx *= drag; bt.vy = bt.vy * drag + b.W * .0042 / b.t * dt;
+      bt.rot += bt.vrot * dt;
+      const p = age / bt.life, pop = Math.min(1, age / (90 * b.t)), sc = bt.s * (.5 + .5 * pop) / Math.max(bt.im.naturalWidth, bt.im.naturalHeight);
+      ctx.globalAlpha = p < .72 ? 1 : 1 - (p - .72) / .28;
+      const co = Math.cos(bt.rot) * D * sc, si = Math.sin(bt.rot) * D * sc;
+      ctx.setTransform(co, si, -si, co, bt.x * D, bt.y * D);
+      ctx.drawImage(bt.im, -bt.im.naturalWidth / 2, -bt.im.naturalHeight / 2);
+    }
   }
   ctx.setTransform(D, 0, 0, D, 0, 0);
   // light, added to what is under it: the glow of a tile straining, then the flash, the rings, the sparks
@@ -5872,10 +5943,11 @@ function burstStep() {
       ctx.drawImage(b.glow, b.x - s / 2, b.y - s / 2, s, s);
       if (age < 90) { const s2 = b.W * .8; ctx.globalAlpha = 1 - age / 90; ctx.drawImage(b.glow, b.x - s2 / 2, b.y - s2 / 2, s2, s2); }
     }
-    if (age < 300) {   // the shock ring, white and sharp
-      const p = age / 300;
-      ctx.globalAlpha = .8 * Math.pow(1 - p, 1.5); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = b.W * .045 * (1 - p) + .6;
-      ctx.beginPath(); ctx.arc(b.x, b.y, b.W * (.22 + .8 * (1 - (1 - p) * (1 - p))), 0, Math.PI * 2); ctx.stroke();
+    const RING = SYM_BREAK ? 220 : 300;   // the break's ring is a short snap round the tile, not a wave over the board
+    if (age < RING) {   // the shock ring, warm and sharp
+      const p = age / RING;
+      ctx.globalAlpha = (SYM_BREAK ? .5 : .8) * Math.pow(1 - p, 1.5); ctx.strokeStyle = SYM_BREAK ? "#FFE9B8" : "#ffffff"; ctx.lineWidth = b.W * .045 * (1 - p) + .6;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.W * (.22 + (SYM_BREAK ? .5 : .8) * (1 - (1 - p) * (1 - p))), 0, Math.PI * 2); ctx.stroke();
     }
     if (age > 20 && age < 320) {   // ... and a wider, softer one in the symbol's colour behind it
       const p = (age - 20) / 300;
@@ -5895,7 +5967,7 @@ function burstStep() {
     if (live) {
       const p = Math.min(1, age / 420);
       ctx.globalAlpha = .85 * (1 - p); ctx.strokeStyle = `rgb(${b.rgb})`; ctx.lineWidth = b.W * .026; ctx.stroke();
-      ctx.globalAlpha = 1 - p; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = b.W * .01; ctx.stroke();
+      ctx.globalAlpha = 1 - p; ctx.strokeStyle = SYM_BREAK ? "#FFF2D2" : "#ffffff"; ctx.lineWidth = b.W * .01; ctx.stroke();
     }
   }
   ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
@@ -6729,7 +6801,7 @@ function paintFsCount(cur, total, quiet) {
     plus.textContent = "+" + (total - was.total);
     plate.append(plus);
     plus.addEventListener("animationend", () => plus.remove());
-    sparkBurst(plate, { n: 18, reach: .7, colors: ["#ffffff", getComputedStyle($("fsCard")).getPropertyValue("--acc").trim() || "#FFD54A", "#FFC93C"] });
+    sparkBurst(plate, { n: 18, reach: .7, colors: ["#FFF4D6", getComputedStyle($("fsCard")).getPropertyValue("--acc").trim() || "#F0B23A", "#F0B23A"] });
     sfx("bell", 1.15);
   }
 }
@@ -6888,10 +6960,8 @@ const SFX_SETS = {
   introHit: ["sfx_intro_hit", 2, 0.7],          // the logo landing: boom + bright crack, clean 2.6 s decay to zero (transient 4 ms in)
   introShimmer: ["sfx_intro_shimmer", 3, 0.42],  // 1.3 s glassy sheen over the letters
   introOut: ["sfx_intro_out", 2, 0.45],          // 0.9 s reverse swell / whoosh-out to the next screen
-  // the win presentation (called from the win code)
-  sprayLineShort: ["sfx_spray_short", 3, 0.34],  // spray hiss sweep: a short line across a cluster
-  sprayLineLong: ["sfx_spray_long", 2, 0.3],    // the same, a long line (1.5 s; stop the returned source to cut it)
-  paintDrip: ["sfx_paint_drip", 5, 0.26],         // one drop of paint falling off the line
+  // the win presentation (called from the win code; the win string plucks with "flip", winstring.js - the spray
+  // hiss and paint drips the line used to make are no longer fetched)
   glowPulse: ["sfx_glow_pulse", 2, 0.26],        // a winning symbol lighting up: a soft swell
   shine: ["sfx_shine", 2, 0.3],                  // a shine sweeping across a symbol, two glints at its end
   sparkle: ["sfx_sparkle", 3, 0.28],             // a run of glitter twinkles
@@ -7579,12 +7649,13 @@ const handlers = {
         const rate = .8 + Math.random() * .55 + i * .01;
         // a wet paint pop layered under every third one, never closer than 140 ms, so a big
         // cluster's run of pops is not doubled into noise
-        const hexed = VOODOO && geo[i] && !REDUCED_MOTION, potion = hexed && /^M\d?$/.test(geo[i].name || "");
+        const hexed = VOODOO && !SYM_BREAK && geo[i] && !REDUCED_MOTION, potion = hexed && /^M\d?$/.test(geo[i].name || "");
         setTimeout(() => {
           // hexed away: the potion with its full ghostly whoosh, the rest with the same whoosh thinned out (never
           // closer than 110 ms) and a soft glassy ting each, so a big cluster is a shimmer, not a wall of noise
           if (potion) sfx("vanish", .94 + Math.random() * .12);
           else if (hexed) { sfxGap("vanish", 110, rate * 1.05); if (i % 2 === 0) sfxGap("glint", 60, rate); }
+          else if (SYM_BREAK) { sfx("pop", rate); if (i % 2 === 0) sfxGap("glint", 90, rate); }   // a pop and a ting: the bits sparkle as they fly
           else { sfx("pop", rate); if (i % 3 === 0) sfxGap("paintBurst", 140, rate * .95); }
           multEls[r][y].classList.add("bare");
         }, hexed ? 0 : BURST_AT * tempo());
@@ -7859,50 +7930,13 @@ function clearFxWins() {
   clearWinChip(); clearWinLine();
 }
 
-// The win line (owner, 2026-11-03): a stroke of white spray paint swept across the cluster like a
-// can - a dense core with a speckled overspray edge, a soft dark under-glow so it reads over the
-// white stickers - drawn on along a smooth path through the cluster's cells, eased, a little more
-// every frame; once it is laid a few small runs of white paint drip off it. The path starts at
-// the cluster's top-left cell and steps to the nearest cell it has not visited, so it threads
-// through the shape rather than hopping across it, and is smoothed through those centres on a
-// Catmull-Rom curve. The paint is stamped (pre-made sprites, drawImage only) on two canvases
-// sized to the cluster - the under-glow below, the paint over it - and only the new stretch of
-// stroke is stamped each frame. Two sheets take turns, so a line fades out with its cluster's
-// moment while the next one draws. Returns how long the draw takes at tempo 1.
-const LINE_CORE = 5;      // the paint's core width, px
+// The win line (Broadway on Nashville, owner 2026-12-07): a plucked guitar string run symbol to symbol through the
+// cluster - a glint slides along it lighting a marquee-bulb pin on every symbol, then the string rings and comes to
+// rest; gold-wound bronze for the premiums, nickel for the lows (frontend/winstring.js draws it). Each cluster has a
+// sheet of its own with one canvas, sized to the cluster; two sheets take turns, so a line fades out with its
+// cluster's moment while the next one draws.
 const LINE_DRAW_MAX = 800;
-let lineLayer = null, lineSheets = [], lineSheetAt = 0, lineDabs = null;
-function lineSprites() {
-  if (lineDabs) return lineDabs;
-  const S = 2;   // drawn at twice their size, so they stay sharp on a dense screen
-  const make = (px, draw) => {
-    const c = document.createElement("canvas");
-    c.width = c.height = Math.round(px * S);
-    const g = gfxCtx(c);
-    if (g) { g.scale(S, S); draw(g, px / 2); }
-    return c;
-  };
-  const core = make(LINE_CORE + 3, (g, h) => {   // the solid paint, its edge softened
-    const cg = g.createRadialGradient(h, h, 0, h, h, h);
-    // Voodoo on Bourbon: a spirit thread, not paint - a white-hot core going ectoplasm green at its edge
-    cg.addColorStop(0, "rgba(245,252,255,1)"); cg.addColorStop(.45, "rgba(200,246,255,1)"); cg.addColorStop(1, "rgba(63,224,255,0)");
-    g.fillStyle = cg; g.fillRect(0, 0, h * 2, h * 2);
-  });
-  const specks = [0, 1, 2, 3, 4, 5].map(() => make(22, (g, h) => {   // the overspray: fine dots, fewer further out
-    for (let i = 0; i < 11; i++) {
-      const a = Math.random() * Math.PI * 2, r = LINE_CORE * .4 + Math.pow(Math.random(), 1.4) * 8.5;
-      g.fillStyle = Math.random() < .3 ? `rgba(255,180,110,${(.3 + Math.random() * .5).toFixed(2)})`   // magic motes: green, some violet
-                                       : `rgba(170,240,255,${(.3 + Math.random() * .5).toFixed(2)})`;
-      g.beginPath(); g.arc(h + Math.cos(a) * r, h + Math.sin(a) * r, .35 + Math.random() * .55, 0, Math.PI * 2); g.fill();
-    }
-  }));
-  const under = make(30, (g, h) => {   // the soft dark under-glow
-    const ug = g.createRadialGradient(h, h, 0, h, h, h);
-    ug.addColorStop(0, "rgba(63,224,255,.16)"); ug.addColorStop(.5, "rgba(63,224,255,.06)"); ug.addColorStop(1, "rgba(63,224,255,0)");   // a green aura
-    g.fillStyle = ug; g.fillRect(0, 0, h * 2, h * 2);
-  });
-  return lineDabs = { core, specks, under };
-}
+let lineLayer = null, lineSheets = [], lineSheetAt = 0;
 function lineSheet() {
   if (!lineLayer) {
     lineLayer = document.createElement("div"); lineLayer.className = "lineLayer";
@@ -7937,169 +7971,13 @@ function clearWinLine() {   // the line fades out with its cluster's moment
   }
 }
 function drawWinLine(positions) {
-  // Power Outage (owner pass 5, 2026-11-19): the win line is a live arc, not a stroke - a bolt that strikes from the
-  // cluster's first symbol through every other one (nearest next, so it threads the shape), jagged, white-hot with
-  // a cyan corona, and then keeps crackling: a fresh jagged run every 55 ms, small forks spitting off it, a flash
-  // on every symbol it earths through and a few sparks thrown as it arrives. One canvas on the cluster's sheet,
-  // redrawn; it stops re-striking after a few seconds and fades with its cluster's moment (clearWinLine).
-  // Returns how long the strike takes at tempo 1 (the same beat the stroke had).
-  const board = $("board");
-  if (!board || !positions || positions.length < 2) return 0;
-  const pts = positions.map(p => {
-    const c = cellCentre(p.reel, Math.min(Math.max(p.row - 1, 0), ROWS - 1));
-    return { x: c.x - BURST_PAD, y: c.y - BURST_PAD, reel: p.reel, row: p.row };
+  // the plucked string (frontend/winstring.js): the glint's slide, the pins lighting, the pluck ringing out, then still.
+  // Returns how long the slide's beat takes at tempo 1 (the bolt's and the stroke's before it, so pacing is unchanged).
+  if (!window.WinString || !$("board")) return 0;
+  return WinString.draw(positions, {
+    sheet: lineSheet, centre: cellCentre, pad: BURST_PAD, rows: ROWS, ctx: gfxCtx, tempo, sfx,
+    sym: (r, y) => ((shownSym[r] || [])[y] || {}).name, maxMs: LINE_DRAW_MAX, reduced: REDUCED_MOTION, mobile: !!window.MOBILE,
   });
-  const left = pts.sort((a, b) => a.reel - b.reel || a.row - b.row);
-  const path = [left.shift()];
-  while (left.length) {
-    const last = path[path.length - 1];
-    let bi = 0, bd = Infinity;
-    left.forEach((q, i) => { const d = Math.abs(q.x - last.x) + Math.abs(q.y - last.y); if (d < bd) { bd = d; bi = i; } });
-    path.push(left.splice(bi, 1)[0]);
-  }
-  let total = 0;
-  for (let i = 1; i < path.length; i++) total += Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y);
-  // the sheet: the path's box with room for the bolt's kinks, its forks and its corona
-  const xs = path.map(p => p.x), ys = path.map(p => p.y), PAD = window.MOBILE ? 40 : 60;   // (a phone's sheet is a GPU surface: no bigger than the bolt needs)
-  const bx = Math.min(...xs) - PAD, by = Math.min(...ys) - PAD;
-  const bw = Math.max(...xs) + PAD - bx, bh = Math.max(...ys) + PAD - by;
-  const sh = lineSheet();
-  const fit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fit")) || 1;
-  const k = Math.max(1, Math.min(2, (devicePixelRatio || 1) * fit));
-  Object.assign(sh.el.style, { left: bx + "px", top: by + "px", width: bw + "px", height: bh + "px" });
-  const cv = sh.paint;
-  cv.width = Math.round(bw * k); cv.height = Math.round(bh * k);
-  const gp = gfxCtx(cv);
-  if (!gp) return 0;   // (the safety net) no canvas for the line: the cluster still pays and pops
-  gp.setTransform(k, 0, 0, k, -bx * k, -by * k);
-  gp.lineJoin = "round"; gp.lineCap = "round";   // a bent glass tube: no kinks
-  sh.el.classList.add("on");
-  const rnd = Math.random;
-  // a jagged run through every cell of the path: each leg split three times, its midpoints knocked sideways (the
-  // cells themselves stay put, so the bolt always runs symbol to symbol); s = the distance along it
-  const bolt = () => {
-    const out = [{ x: path[0].x, y: path[0].y, node: true, s: 0 }];
-    for (let i = 0; i < path.length - 1; i++) {
-      let seg = [path[i], path[i + 1]];
-      let amp = Math.min(5, Math.hypot(seg[1].x - seg[0].x, seg[1].y - seg[0].y) * .035);
-      for (let lvl = 0; lvl < 3; lvl++) {
-        const next = [seg[0]];
-        for (let j = 0; j < seg.length - 1; j++) {
-          const p = seg[j], q = seg[j + 1], dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1, off = (rnd() - .5) * 2 * amp;
-          next.push({ x: (p.x + q.x) / 2 - dy / len * off, y: (p.y + q.y) / 2 + dx / len * off }, q);
-        }
-        seg = next; amp *= .55;
-      }
-      for (let j = 1; j < seg.length; j++) out.push({ x: seg[j].x, y: seg[j].y, node: j === seg.length - 1, s: 0 });
-    }
-    for (let i = 1; i < out.length; i++) out[i].s = out[i - 1].s + Math.hypot(out[i].x - out[i - 1].x, out[i].y - out[i - 1].y);
-    return out;
-  };
-  // small forks spitting off the run, no further along than the strike has reached
-  const forks = (B, upto) => {
-    const f = [], n = 0;   // (no forks off a neon tube)
-    for (let i = 0; i < n; i++) {
-      const j = 1 + Math.floor(rnd() * (B.length - 1)), p = B[j], q = B[j - 1];
-      if (p.s > upto) continue;
-      let a = Math.atan2(p.y - q.y, p.x - q.x) + (rnd() < .5 ? -1 : 1) * (.5 + rnd() * .8), x = p.x, y = p.y;
-      const leg = [{ x, y }], steps = 2 + Math.floor(rnd() * 2), len = (22 + rnd() * 34) / steps;
-      for (let s = 0; s < steps; s++) { a += (rnd() - .5) * .9; x += Math.cos(a) * len; y += Math.sin(a) * len; leg.push({ x, y }); }
-      f.push(leg);
-    }
-    return f;
-  };
-  const stroke = (line, upto, w, style) => {   // the run as far as `upto` px along it; returns where it ends
-    gp.lineWidth = w; gp.strokeStyle = style;
-    gp.beginPath(); gp.moveTo(line[0].x, line[0].y);
-    let end = line[0];
-    for (let i = 1; i < line.length; i++) {
-      const p = line[i - 1], q = line[i];
-      if (upto == null || q.s <= upto) { gp.lineTo(q.x, q.y); end = q; continue; }
-      const f = (upto - p.s) / Math.max(1e-6, q.s - p.s);
-      end = { x: p.x + (q.x - p.x) * f, y: p.y + (q.y - p.y) * f };
-      gp.lineTo(end.x, end.y);
-      break;
-    }
-    gp.stroke();
-    return end;
-  };
-  const flare = (x, y, r, a) => {
-    const g = gp.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(255, 250, 252, ${a.toFixed(3)})`); g.addColorStop(.35, `rgba(255, 140, 200, ${(a * .6).toFixed(3)})`);
-    g.addColorStop(1, "rgba(255, 63, 164, 0)");
-    gp.fillStyle = g; gp.fillRect(x - r, y - r, r * 2, r * 2);
-  };
-  const paint = (B, F, upto, hot, T) => {
-    const i = hot > 1 ? 1 : .9 + rnd() * .1;   // the tube's hum
-    gp.globalCompositeOperation = "source-over";
-    gp.clearRect(bx, by, bw, bh);
-    stroke(B, upto, 15 * hot, "rgba(6, 16, 48, .3)");   // a dark edge, so it reads over the bright symbols
-    gp.globalCompositeOperation = "lighter";
-    stroke(B, upto, 28 * hot, `rgba(255, 63, 164, ${(.1 * i).toFixed(3)})`);   // the corona, wide to tight
-    stroke(B, upto, 14 * hot, `rgba(255, 63, 164, ${(.28 * i).toFixed(3)})`);
-    if (T) {   // a second, thinner strand arcing beside the main one
-      stroke(T, upto, 6, `rgba(255, 63, 164, ${(.2 * i).toFixed(3)})`);
-      stroke(T, upto, 1.5, `rgba(255, 228, 244, ${(.7 * i).toFixed(3)})`);
-    }
-    for (const leg of F) {
-      stroke(leg, null, 5.5, `rgba(255, 63, 164, ${(.22 * i).toFixed(3)})`);
-      stroke(leg, null, 1.7, `rgba(255, 228, 244, ${(.85 * i).toFixed(3)})`);
-    }
-    stroke(B, upto, 7 * hot, `rgba(255, 150, 210, ${(.75 * i).toFixed(3)})`);
-    gp.globalCompositeOperation = "source-over";
-    const head = stroke(B, upto, 3.2 * hot, "rgba(255, 250, 253, 1)");   // the white-hot core
-    gp.globalCompositeOperation = "lighter";
-    for (const p of B) if (p.node && p.s <= upto) flare(p.x, p.y, (20 + rnd() * 10) * hot, .78 * i);   // each symbol it earths through
-    return head;
-  };
-  const D = Math.min(LINE_DRAW_MAX, 260 + total * .55);   // ms at tempo 1
-  let B = bolt(), F = [], T = null;
-  if (REDUCED_MOTION || document.hidden) { paint(B, F, Infinity, 1); return 0; }
-  // (phones: the bolt re-jags half as often and for a shorter while, and throws no sparks - fewer canvas uploads)
-  const PH = !!window.MOBILE;
-  const dur = D * tempo(), t0 = performance.now(), STRIKE = Math.max(110, dur * .5), LIVE = PH ? 1600 : 3600, JIT = PH ? 1400 : 900;
-  // the current's whoosh rides the strike: the short take for a short line (a touch quicker when the strike is),
-  // the long one for a long line, faded out once it has landed
-  if (dur <= 620) sfx("sprayLineShort", Math.min(1.5, Math.max(.92, 550 / dur)));
-  else { const hiss = sfx("sprayLineLong"); if (hiss) setTimeout(() => sfxFade(hiss, 140), dur); }
-  const spark = q => {
-    if (PH || true) return;   // (a neon tube throws no sparks)
-    const b = document.createElement("b"), a = rnd() * Math.PI * 2, r = 16 + rnd() * 30;
-    b.style.left = (q.x - bx).toFixed(1) + "px"; b.style.top = (q.y - by).toFixed(1) + "px";
-    b.style.setProperty("--dx", (Math.cos(a) * r).toFixed(1) + "px");
-    b.style.setProperty("--dy", (Math.sin(a) * r + 12).toFixed(1) + "px");
-    b.addEventListener("animationend", () => b.remove(), { once: true });
-    sh.el.appendChild(b);
-  };
-  let jitAt = t0, seen = 0, ticks = 0, landed = 0, reAt = 0;
-  const frame = now => {
-    sh.raf = 0;
-    if (!sh.el.classList.contains("on")) return;   // fading with its cluster: the last frame stands
-    const e = now - t0, u = Math.min(1, Math.max(0, e / STRIKE));
-    const re = now - jitAt >= JIT;
-    if (u >= 1 && landed && !re) { sh.raf = requestAnimationFrame(frame); return; }   // landed: only redrawn as it re-jags
-    if (re) { jitAt = now; B = bolt(); T = null; }
-    const upto = u >= 1 ? Infinity : B[B.length - 1].s * (1 - (1 - u) * (1 - u));   // off the mark fast, easing in
-    if (u < 1) T = null;   // the second strand only once the strike has landed (its length is its own)
-    if (re) F = forks(B, upto);
-    if (u >= 1 && !landed) { landed = now; reAt = now + 300 + rnd() * 380; }
-    let hot = 1;
-    if (landed && now - landed < 130) hot = 1.9;                                      // it lands: a fat white frame or two
-    else if (landed && now >= reAt) { hot = 1.55; reAt = now + 260 + rnd() * 520; }   // and re-strikes now and then
-    const head = paint(B, F, upto, hot, T);
-    if (u < 1) flare(head.x, head.y, 28, .95);                                        // the strike's head
-    // every symbol the strike reaches throws a few sparks (the first couple are heard)
-    let reached = 0;
-    for (const p of B) if (p.node && p.s <= upto) reached++;
-    for (; seen < reached; seen++) {
-      for (let n = 2 + Math.floor(rnd() * 2); n--;) spark(path[seen]);
-      if (ticks++ < 2) sfx("paintDrip");
-    }
-    if (e < LIVE) sh.raf = requestAnimationFrame(frame);
-  };
-  sh.raf = requestAnimationFrame(frame);
-  sh.land = setTimeout(() => { if (sh.el.classList.contains("on") && !landed) paint(B, F, Infinity, 1); }, dur + 120);   // rAF stalls in a hidden tab
-  return D + 200;
 }
 
 // The light show's sound, once per cluster and never per tile: a soft swell as it lights, the shine
@@ -8117,23 +7995,59 @@ function winFxSound(count) {
 }
 
 // The winning tile's light show (see .wfx): its pieces are made once per cell, and shown while
-// the tile is lit; each lighting gives the glints new places.
+// the tile is lit. Where its marquee twinkles blink is seeded from the cell and the symbol on it
+// (the book's own data), so a replay lights them in the same places.
 function winFx(cell) {
   if (!cell) return;
   if (!cell._wfx) {
     const back = document.createElement("span"); back.className = "wfxb"; back.setAttribute("aria-hidden", "true");
     back.innerHTML = `<i class="bloom"></i><i class="ring"></i>`;
     const front = document.createElement("span"); front.className = "wfx"; front.setAttribute("aria-hidden", "true");
-    front.innerHTML = `<i class="shine"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i>`;
+    front.innerHTML = `<i class="shine"></i><i class="twk"></i><i class="twk"></i><i class="twk"></i>`;
     cell.prepend(back); cell.appendChild(front);
-    cell._wfx = [...front.querySelectorAll(".spark")];
+    cell._wfx = [...front.querySelectorAll(".twk")];
   }
+  let seed = 7;
+  for (let r = 0; r < REELS; r++) for (let y = 0; y < ROWS; y++) if (cellEls[r][y] === cell) seed = 31 + r * 7 + y * 131 + [...(((shownSym[r] || [])[y] || {}).name || "")].reduce((h, c) => h * 33 + c.charCodeAt(0), 5381);
+  const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return seed / 4294967296; };
+  rnd(); rnd();
   cell._wfx.forEach((s, i) => {
-    s.style.setProperty("--sx", (14 + Math.random() * 72).toFixed(0) + "%");
-    s.style.setProperty("--sy", (10 + Math.random() * 72).toFixed(0) + "%");
-    s.style.setProperty("--sd", (.12 + i * .13 + Math.random() * .08).toFixed(2) + "s");
-    s.style.setProperty("--ss", (.7 + Math.random() * .6).toFixed(2));
+    s.style.setProperty("--sx", (14 + rnd() * 72).toFixed(0) + "%");
+    s.style.setProperty("--sy", (10 + rnd() * 72).toFixed(0) + "%");
+    s.style.setProperty("--sd", (.12 + i * .14 + rnd() * .08).toFixed(2) + "s");
+    s.style.setProperty("--ss", (.7 + rnd() * .6).toFixed(2));
   });
+}
+
+
+// The first win's light show used to freeze the screen: the GPU compiles the shaders for its bloom, bulb ring, glint
+// and twinkles - and the Multi values' mask, glow and blur - the first time they are drawn, ~0.7 s of held frames on a
+// fresh browser profile (measured 2026-12-07, RTX 2070 / D3D11; then cached on disk, so it is a first visit's cost).
+// A rehearsal pays it where nothing moves: one lit tile per tier and a dropped value, at 1% opacity in the corner,
+// while a screen waits for its click (the features screen; a replay's loading card). Not on a phone (no extra layers).
+let winShowWarmed = false;
+function warmWinShow() {
+  if (winShowWarmed || window.MOBILE || REDUCED_MOTION || GFX.low) return;
+  winShowWarmed = true;
+  const host = document.createElement("div");
+  host.setAttribute("aria-hidden", "true");
+  host.style.cssText = "position:fixed;left:0;top:0;width:420px;height:110px;opacity:.01;pointer-events:none;z-index:2147483646";
+  for (const t of ["high t1", "high t2", "low", ""]) {
+    const c = document.createElement("div");
+    c.className = "cell winhit " + t;
+    c.style.cssText = "position:relative;display:inline-block;width:96px;height:96px;margin:4px;transform:none";
+    host.appendChild(c); winFx(c);
+  }
+  const layer = document.createElement("div"); layer.className = "multlayer";
+  for (const [cls, v] of [["drop", 2], ["bare", 25], ["arrive", 400]]) {
+    const g = document.createElement("div"); g.className = "gmult " + cls;
+    g.style.cssText = `left:${10 + v % 7 * 40}px;top:0;width:96px;height:96px`;
+    vNum(g, "x" + fmtMult(v)); g.style.setProperty("--heat", heatColour(v));
+    layer.appendChild(g);
+  }
+  host.appendChild(layer);
+  document.body.appendChild(host);
+  setTimeout(() => host.remove(), 1600);
 }
 
 
@@ -8393,6 +8307,9 @@ async function encoreShow(ev) {
   const at = p => ({ r: p.reel, y: Math.min(Math.max(p.row - 1, 0), ROWS - 1) });
   const cells = (ev.positions || []).map(at).filter(c => cellEls[c.r] && cellEls[c.r][c.y]);
   const to = ev.to, label = s => (SYM[s] || { label: s }).label;
+  // the new symbol's own entrance (v3 "appear": the bull charges in, the jukebox switches on) comes in under the riff
+  const toM = SYMF.man && SYMF.man.symbols[to];
+  if (toM && !REDUCED_MOTION) symSheet(to, symClip(toM, "appear")).catch(() => {});
   sfx("encoreRiff");
   tick(`<b>ENCORE!</b> \u2014 every ${label(ev.from)} turns into ${label(to)}`);
   const board = $("board");
@@ -8422,7 +8339,7 @@ async function encoreShow(ev) {
       const prev = shownSym[c.r] && shownSym[c.r][c.y] ? shownSym[c.r][c.y] : {};
       setCell(c.r, c.y, Object.assign({}, prev, { name: to }));
       if (!REDUCED_MOTION) { el.classList.add("eflipin"); winFx(el); }
-      rigPlay(el, "land");
+      rigPlay(el, "appear");
     }, REDUCED_MOTION ? 0 : 170);
     await hold(ENCORE_FLIP_GAP);
   }
@@ -10252,7 +10169,7 @@ function runIntro() {
     setTimeout(() => { wrap.remove(); if (window.MOBILE) sfxForgetIdent(); }, 1300);
   };
   const loaded = preloadAll(p => { if (fill) fill.style.width = (p * 100).toFixed(1) + "%"; });
-  loaded.then(() => { if (fill) fill.style.width = "100%"; symRestGo(); if (!VOODOO) warmBursts(); });   // (no icon bursts in the voodoo build: each is hexed)
+  loaded.then(() => { if (fill) fill.style.width = "100%"; symRestGo(); if (!VOODOO || SYM_BREAK) warmBursts(); });   // (no icon bursts in the voodoo build: each is hexed)
   if (REDUCED_MOTION) {
     wrap.classList.add("static");   // (the word, its trademark and the bar, simply there)
     loaded.then(() => after(600, finish));
@@ -10465,7 +10382,8 @@ function rollNumerals(el, text, rolling) {
 // given paints, each on its own angle, speed and spin, dropping a little as they go and gone in
 // about a second. Plain elements, removed when they are done; nothing at all with reduced motion.
 // x, y: where in the host it bursts from (0..1); reach scales how far they fly.
-function sparkBurst(host, { x = .5, y = .5, n = 18, colors = ["#ffffff", "#FFE39A", "#3FE0FF"], reach = 1, size = 1 } = {}) {
+// (Broadway: the default paints are the bar's - cream, marquee gold, neon pink - never Power Outage's cyan)
+function sparkBurst(host, { x = .5, y = .5, n = 18, colors = ["#FFF4D6", "#F0B23A", "#FF4FA0"], reach = 1, size = 1 } = {}) {
   if (REDUCED_MOTION || !host) return;
   const box = document.createElement("div");
   box.className = "sparks";
@@ -10493,11 +10411,12 @@ function sparkBurst(host, { x = .5, y = .5, n = 18, colors = ["#ffffff", "#FFE39
 // paint flecks fly off it and the screen takes the knock - each tier harder than the last.
 // lvl: 0 BIG, 1 MEGA, 2 XTREME, 3 TOTAL WIN (in gold, the money's own colour). surge: how hard the
 // SMUKIEZ sign behind the board flares and buzzes with it (WallFX.surge; 1 = a big win's full flare).
+// (Broadway: marquee gold, cream and neon pink - the hottest tier glows pink - no cyan anywhere)
 const HEAD_FX = [
-  { scale: 1,    sparks: 16, reach: .95, knock: .7,  flash: 0,   surge: .55, glow: "63, 224, 255", colors: ["#ffffff", "#C2F4FF", "#3FE0FF", "#FFC93C"] },
-  { scale: 1.07, sparks: 26, reach: 1.15, knock: 1,  flash: .28, surge: .75, glow: "255, 213, 74", colors: ["#FFE39A", "#FFD54A", "#ffffff", "#3FE0FF"] },
-  { scale: 1.14, sparks: 40, reach: 1.4, knock: 1.5, flash: .42, surge: 1,   glow: "63, 224, 255", colors: ["#C2F4FF", "#3FE0FF", "#FFD54A", "#ffffff"] },
-  { scale: 1.08, sparks: 34, reach: 1.3, knock: 1.1, flash: .3,  surge: .85, glow: "255, 201, 60", colors: ["#FFE58A", "#FFC93C", "#ffffff", "#3FE0FF"] },
+  { scale: 1,    sparks: 16, reach: .95, knock: .7,  flash: 0,   surge: .55, glow: "240, 178, 58", colors: ["#FFF4D6", "#F0B23A", "#FFD98A", "#FF4FA0"] },
+  { scale: 1.07, sparks: 26, reach: 1.15, knock: 1,  flash: .28, surge: .75, glow: "255, 201, 90", colors: ["#FFE39A", "#F0B23A", "#FFF4D6", "#FF4FA0"] },
+  { scale: 1.14, sparks: 40, reach: 1.4, knock: 1.5, flash: .42, surge: 1,   glow: "255, 79, 160", colors: ["#FF4FA0", "#FFD98A", "#F0B23A", "#FFF4D6"] },
+  { scale: 1.08, sparks: 34, reach: 1.3, knock: 1.1, flash: .3,  surge: .85, glow: "240, 178, 58", colors: ["#FFE58A", "#F0B23A", "#FFF4D6", "#FF4FA0"] },
 ];
 function headFx(wrap, head, lvl) {
   const f = HEAD_FX[lvl] || HEAD_FX[0];
@@ -10982,6 +10901,7 @@ function runFeatures() {
     `</div>` +
     `<div class="fcont"><span class="fhit"><span class="ftxt">${T("Click to play")}</span></span></div>`;
   document.body.appendChild(wrap);
+  setTimeout(warmWinShow, 900);   // the first win's shaders, while the screen waits for its click (the plates have come in)
   // the title, the plates and CLICK TO PLAY together fit the window: shrunk as one when they are taller (--ffit)
   const fitFeatures = () => {
     if (!wrap.isConnected) return removeEventListener("resize", fitFeatures);
@@ -11153,7 +11073,8 @@ function bonusIntro(spins, extreme) {
       // stylesheet), throwing sparks as it lands; then the spins count up to what was won,
       // ticking, and the figure lands with a pop and a second burst; FREE SPINS flickers on.
       if (REDUCED_MOTION) return;
-      const sparkPaint = extreme ? ["#C2F4FF", "#3FE0FF", "#ffffff", "#FFD54A"] : ["#FFE39A", "#FFD54A", "#ffffff", "#3FE0FF"];
+      // (Broadway) the bonus's own colour in it: neon pink for FS, jukebox blue for XFS, with marquee gold and cream
+      const sparkPaint = extreme ? ["#BFE6FF", "#35B2FF", "#FFF4D6", "#F0B23A"] : ["#FFD0E6", "#FF4FA0", "#FFF4D6", "#F0B23A"];
       const logo = wrap.querySelector(".blogo"), fig = wrap.querySelector(".bfig"), num = wrap.querySelector(".bnum");
       setTimeout(() => {
         if (!wrap.isConnected || !stack.offsetHeight) return;
@@ -11737,6 +11658,7 @@ async function bootReplay(p) {
       return;
     }
     paint("loading");   // the figures are in; the button waits for the art
+    warmWinShow();      // (and the first win's shaders are paid behind the card meanwhile)
     // a replay has no loading screen: Start waits (at most 15 s) for what the round animates - the
     // symbol rigs, the spray can and the characters - so nothing swaps or uploads once it runs
     await Promise.race([Promise.all([symAllReady(), prepareSpray(), charsLoaded, warmFX()]).catch(() => {}), new Promise(r => setTimeout(r, 15000))]);

@@ -1,0 +1,474 @@
+{
+ "asset": "bg_base_16x9",
+ "size": [
+  3840,
+  2160
+ ],
+ "rig": "art/lighting/rig.json",
+ "scene_map": "art/scene_map.yaml",
+ "key_dir": [
+  -0.579,
+  -0.574,
+  0.579
+ ],
+ "light_direction": "key from the upper left (az 135, el 35): Blender spot along rig.json key.dir",
+ "hashes": {
+  "base.png": "569586eab01be3d7",
+  "shade.png": "90376b14ceb01b0a"
+ },
+ "order": "base x shade (multiply) -> build-time light (screen) = desktop plate; + runtime light (screen) = phone plate",
+ "layers": [
+  {
+   "id": "base",
+   "file": "base.png",
+   "step": "6b/6c",
+   "blend": "normal",
+   "when": "build"
+  },
+  {
+   "id": "shade",
+   "file": "shade.png",
+   "step": "6d",
+   "blend": "multiply",
+   "when": "build",
+   "source": "render/key.png + render/fill.png (bg_relight.py, Cycles, white override = light without albedo)",
+   "steps": {
+    "lit": 1.0,
+    "half": [
+     0.762,
+     0.73,
+     0.847
+    ],
+    "shadow": [
+     0.47,
+     0.4,
+     0.66
+    ],
+    "core": [
+     0.36,
+     0.3,
+     0.55
+    ]
+   }
+  },
+  {
+   "id": "neon_live_music",
+   "file": "light_neon_live_music.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    0,
+    0,
+    1308,
+    928
+   ],
+   "what": "the live music sign lit: tube core, bloom, its light on the wall",
+   "moves": "hums; stutters now and then on its own clock; WallFX.surge blinks it",
+   "ships_as": "frontend/assets/bg/neon_live_music.webp"
+  },
+  {
+   "id": "neon_guitar",
+   "file": "light_neon_guitar.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    690,
+    4,
+    1037,
+    1482
+   ],
+   "what": "the guitar sign lit: tube core, bloom, its light on the wall",
+   "moves": "hums; stutters now and then on its own clock; WallFX.surge blinks it",
+   "ships_as": "frontend/assets/bg/neon_guitar.webp"
+  },
+  {
+   "id": "neon_honky_tonk",
+   "file": "light_neon_honky_tonk.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    1195,
+    0,
+    1476,
+    849
+   ],
+   "what": "the honky tonk sign lit: tube core, bloom, its light on the wall",
+   "moves": "hums; stutters now and then on its own clock; WallFX.surge blinks it",
+   "ships_as": "frontend/assets/bg/neon_honky_tonk.webp"
+  },
+  {
+   "id": "neon_boot",
+   "file": "light_neon_boot.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    3172,
+    0,
+    668,
+    1118
+   ],
+   "what": "the boot sign lit: tube core, bloom, its light on the wall",
+   "moves": "hums; stutters now and then on its own clock; WallFX.surge blinks it",
+   "ships_as": "frontend/assets/bg/neon_boot.webp"
+  },
+  {
+   "id": "neon_bar",
+   "file": "light_neon_bar.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    3248,
+    329,
+    592,
+    995
+   ],
+   "what": "the bar sign lit: tube core, bloom, its light on the wall",
+   "moves": "hums; stutters now and then on its own clock; WallFX.surge blinks it",
+   "ships_as": "frontend/assets/bg/neon_bar.webp"
+  },
+  {
+   "id": "sheen_live_music",
+   "file": "light_sheen_live_music.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    0,
+    1497,
+    1272,
+    663
+   ],
+   "what": "the sign's colour as a soft sheen on the floor boards (not a reflection)",
+   "moves": "follows its sign",
+   "ships_as": "frontend/assets/bg/sheen_live_music.webp"
+  },
+  {
+   "id": "sheen_guitar",
+   "file": "light_sheen_guitar.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    1031,
+    1496,
+    368,
+    664
+   ],
+   "what": "the sign's colour as a soft sheen on the floor boards (not a reflection)",
+   "moves": "follows its sign",
+   "ships_as": "frontend/assets/bg/sheen_guitar.webp"
+  },
+  {
+   "id": "sheen_honky_tonk",
+   "file": "light_sheen_honky_tonk.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    1357,
+    1496,
+    1152,
+    664
+   ],
+   "what": "the sign's colour as a soft sheen on the floor boards (not a reflection)",
+   "moves": "follows its sign",
+   "ships_as": "frontend/assets/bg/sheen_honky_tonk.webp"
+  },
+  {
+   "id": "sheen_boot",
+   "file": "light_sheen_boot.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    3485,
+    1499,
+    355,
+    661
+   ],
+   "what": "the sign's colour as a soft sheen on the floor boards (not a reflection)",
+   "moves": "follows its sign",
+   "ships_as": "frontend/assets/bg/sheen_boot.webp"
+  },
+  {
+   "id": "sheen_bar",
+   "file": "light_sheen_bar.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    3475,
+    1499,
+    365,
+    661
+   ],
+   "what": "the sign's colour as a soft sheen on the floor boards (not a reflection)",
+   "moves": "follows its sign",
+   "ships_as": "frontend/assets/bg/sheen_bar.webp"
+  },
+  {
+   "id": "bulbs_0",
+   "file": "light_bulbs_0.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    220,
+    120,
+    3397,
+    225
+   ],
+   "what": "party bulbs, chase group 0",
+   "moves": "chase (one group dips at a time); WallFX.surge flashes them",
+   "ships_as": "frontend/assets/bg/bulbs_0.webp"
+  },
+  {
+   "id": "bulbs_1",
+   "file": "light_bulbs_1.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    448,
+    151,
+    2708,
+    194
+   ],
+   "what": "party bulbs, chase group 1",
+   "moves": "chase (one group dips at a time); WallFX.surge flashes them",
+   "ships_as": "frontend/assets/bg/bulbs_1.webp"
+  },
+  {
+   "id": "bulbs_2",
+   "file": "light_bulbs_2.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    675,
+    126,
+    2713,
+    233
+   ],
+   "what": "party bulbs, chase group 2",
+   "moves": "chase (one group dips at a time); WallFX.surge flashes them",
+   "ships_as": "frontend/assets/bg/bulbs_2.webp"
+  },
+  {
+   "id": "foot_0",
+   "file": "light_foot_0.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    0,
+    1537,
+    950,
+    374
+   ],
+   "what": "footlights, chase group 0",
+   "moves": "chase (one group dips at a time); WallFX.surge flashes them",
+   "ships_as": "frontend/assets/bg/foot_0.webp"
+  },
+  {
+   "id": "foot_1",
+   "file": "light_foot_1.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    93,
+    1540,
+    987,
+    371
+   ],
+   "what": "footlights, chase group 1",
+   "moves": "chase (one group dips at a time); WallFX.surge flashes them",
+   "ships_as": "frontend/assets/bg/foot_1.webp"
+  },
+  {
+   "id": "foot_2",
+   "file": "light_foot_2.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    215,
+    1539,
+    611,
+    372
+   ],
+   "what": "footlights, chase group 2",
+   "moves": "chase (one group dips at a time); WallFX.surge flashes them",
+   "ships_as": "frontend/assets/bg/foot_2.webp"
+  },
+  {
+   "id": "pool_lamp_pink",
+   "file": "light_pool_lamp_pink.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    0,
+    0,
+    1316,
+    1876
+   ],
+   "what": "the pink stage lamp: lens and its pool of colour on the stage",
+   "moves": "breathes slowly; swells with WallFX.surge",
+   "ships_as": "frontend/assets/bg/pool_lamp_pink.webp"
+  },
+  {
+   "id": "pool_lamp_blue",
+   "file": "light_pool_lamp_blue.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    0,
+    0,
+    1206,
+    1640
+   ],
+   "what": "the blue stage lamp: lens and its pool of colour on the stage",
+   "moves": "breathes slowly; swells with WallFX.surge",
+   "ships_as": "frontend/assets/bg/pool_lamp_blue.webp"
+  },
+  {
+   "id": "beam_lamp_pink",
+   "file": "light_beam_lamp_pink.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": null,
+   "what": "the lamp's beam in the haze",
+   "moves": "sways round the lens, swells and fades",
+   "ships_as": "frontend/assets/bg/beam_lamp_pink.webp"
+  },
+  {
+   "id": "beam_lamp_blue",
+   "file": "light_beam_lamp_blue.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": null,
+   "what": "the lamp's beam in the haze",
+   "moves": "sways round the lens, swells and fades",
+   "ships_as": "frontend/assets/bg/beam_lamp_blue.webp"
+  },
+  {
+   "id": "haze_0",
+   "file": "light_haze_0.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    18,
+    180,
+    1141,
+    1343
+   ],
+   "what": "haze over the stage, lit by the lamps",
+   "moves": "drifts slowly",
+   "ships_as": "frontend/assets/bg/haze_0.webp"
+  },
+  {
+   "id": "haze_1",
+   "file": "light_haze_1.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    21,
+    174,
+    1136,
+    1346
+   ],
+   "what": "haze over the stage, lit by the lamps",
+   "moves": "drifts slowly",
+   "ships_as": "frontend/assets/bg/haze_1.webp"
+  },
+  {
+   "id": "juke_0",
+   "file": "light_juke_0.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    3518,
+    934,
+    322,
+    626
+   ],
+   "what": "the jukebox tubes lit, colour 0",
+   "moves": "the page cross-fades the three colours",
+   "ships_as": "frontend/assets/bg/juke_0.webp"
+  },
+  {
+   "id": "juke_1",
+   "file": "light_juke_1.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    3518,
+    934,
+    322,
+    626
+   ],
+   "what": "the jukebox tubes lit, colour 1",
+   "moves": "the page cross-fades the three colours",
+   "ships_as": "frontend/assets/bg/juke_1.webp"
+  },
+  {
+   "id": "juke_2",
+   "file": "light_juke_2.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "runtime",
+   "box_px": [
+    3518,
+    934,
+    322,
+    626
+   ],
+   "what": "the jukebox tubes lit, colour 2",
+   "moves": "the page cross-fades the three colours",
+   "ships_as": "frontend/assets/bg/juke_2.webp"
+  },
+  {
+   "id": "bar_teal",
+   "file": "light_bar_teal.png",
+   "step": "6e",
+   "blend": "screen",
+   "when": "build",
+   "box_px": [
+    2635,
+    289,
+    1205,
+    1558
+   ],
+   "what": "the bar's teal back-shelf light (scene map rim): panel glow + its light on the bar",
+   "moves": "steady (baked into the plate)",
+   "ships_as": null
+  }
+ ],
+ "post": "post.json",
+ "checks": {
+  "6b_flat_paint_L_std_p99": 1.349,
+  "6b_areas_with_gradient": 10,
+  "6b_share_within_dE10_of_bible": 0.731,
+  "6c_stray_islands_lt_160px": 0,
+  "6c_paints": 154,
+  "6d_key_dir_equals_rig": true,
+  "6d_shade_from": "render/key.png + render/fill.png (relight.blend)",
+  "6e_every_layer_marked": true,
+  "6e_runtime_layers": 25,
+  "6e_build_layers": 1
+ }
+}

@@ -1,0 +1,81 @@
+{
+  "about": "Broadway on Nashville v3 - the ONE lighting rig. Every shade layer (art/<asset>/shade.webp), every light layer and every lit symbol clip is rendered from these numbers by tools/broadway/v3/bwrig.py (node group 'BWRig' in art/lighting/rig.blend). Directions are unit vectors in Blender world space: x right, y away from the viewer, z up; the symbol camera looks along +y. Copied from art/scene_map.yaml light: key az 135 el 35, rim az 10 el -20.",
+  "version": 1,
+  "key": {
+    "dir": [
+      -0.579,
+      -0.574,
+      0.579
+    ],
+    "azimuth_deg": 135,
+    "elevation_deg": 35,
+    "colour_temp_k": 3200,
+    "lit_rgb": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "note": "lit areas keep the base colour exactly; the warmth reads against the cool shadow"
+  },
+  "shadow": {
+    "rgb": [
+      0.47,
+      0.4,
+      0.66
+    ],
+    "threshold": 0.1,
+    "softness": 0.02,
+    "wobble": 0.045,
+    "wobble_scale": 3.2,
+    "note": "cel shadow: N.key below threshold -> multiply by rgb; the edge is softened by softness and wobbled by a low-frequency noise (a painted shadow edge, not a vector one)"
+  },
+  "core": {
+    "rgb": [
+      0.36,
+      0.3,
+      0.55
+    ],
+    "threshold": -0.45,
+    "softness": 0.05,
+    "note": "a second, darker step deep in the turn (form shadow core), small areas only"
+  },
+  "rim": {
+    "dir": [
+      0.925,
+      0.342,
+      0.163
+    ],
+    "azimuth_deg": 10,
+    "elevation_deg": -20,
+    "rgb": [
+      0.34,
+      0.92,
+      0.86
+    ],
+    "threshold": 0.62,
+    "softness": 0.05,
+    "strength": 0.75,
+    "note": "teal back-light from the bar, a thin band on right-facing edges, added (screen) on top",
+    "occlusion_px_at_1024": 96,
+    "note_occlusion": "rim only where the light from behind-right reaches: normals.py rimmask.png (march toward the rim light; art met again after leaving the silhouette blocks it)"
+  },
+  "ink": {
+    "rgb": [
+      0.11,
+      0.078,
+      0.067
+    ],
+    "hex": "#1c1411",
+    "note": "warm brush-ink black; ink pixels take no shade and no rim"
+  },
+  "normals": {
+    "silhouette_dome": 1.0,
+    "region_dome": 0.22,
+    "dome_power": 0.55,
+    "blur_px_at_1024": 5,
+    "strength": 1.0,
+    "note": "normal maps are inflated from the flat art: the whole silhouette (form) plus a small per-region pillow (sub-forms); tools/broadway/v3/normals.py"
+  },
+  "view_transform": "Standard",
+  "render_engine": "EEVEE (flat emission shading: the rig is evaluated in the node group, not by scene lamps, so every renderer and every frame gives the same light)"
+}

@@ -1,0 +1,20 @@
+{
+ "areas": 995,
+ "paints": 154,
+ "palette_paints": 11,
+ "line_share": 0.1716,
+ "specks_folded": 1439,
+ "area_on_palette_share": 0.016,
+ "params": {
+  "TOPHAT": 19,
+  "REL": 0.3,
+  "REL_MIN": 5.0,
+  "LINE_L": 58.0,
+  "BLACK_L": 9.0,
+  "THIN": 7,
+  "SPECK": 160,
+  "SPLIT_HUE": 18.0,
+  "LIFT": 0.62,
+  "UNIFY_DE": 4.5
+ }
+}

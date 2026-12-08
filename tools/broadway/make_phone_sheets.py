@@ -1,6 +1,6 @@
 """The symbol clips at the density a phone shows them: assets/sym/d8 (iOS memory, review 3, 2026-11-16).
 
-    ..\\fallslotsga\\.venv\\Scripts\\python.exe -I tools/broadway/make_phone_sheets.py
+    uv run --no-project --with pillow --with numpy python -I tools/broadway/make_phone_sheets.py
 
 A phone draws a symbol at 0.6-0.9 sheet px per rig unit (an icon is 100 units across; the board canvas at 2 device px
 per CSS px): the smallest density there was, d16 (1.6), was cut down at run time to about half each way - decoded

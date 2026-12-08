@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 730" font-family="Segoe UI, sans-serif" font-size="13">
+<rect width="960" height="730" fill="#1c1626"/>
+<rect x="0" y="0" width="960" height="540" fill="#2a2234" stroke="#8a7aa0"/>
+<rect x="0" y="0" width="320" height="540" fill="#33505a" opacity=".55"/>
+<text x="10" y="528" fill="#d8cfe6">stage</text>
+<rect x="320" y="0" width="320" height="540" fill="#4a2f2a" opacity=".55"/>
+<text x="330" y="528" fill="#d8cfe6">back wall (behind the board)</text>
+<rect x="640" y="0" width="320" height="540" fill="#3a3a30" opacity=".55"/>
+<text x="650" y="528" fill="#d8cfe6">bar</text>
+<rect x="259" y="32" width="442" height="475" fill="none" stroke="#f0c040" stroke-width="3"/>
+<rect x="288" y="54" width="384" height="432" fill="#141c3c"/>
+<text x="480" y="270" fill="#d8cfe6" text-anchor="middle">board: symbols</text>
+<text x="480" y="288" fill="#d8cfe6" text-anchor="middle">key upper left, cel shadow lower right,</text>
+<text x="480" y="306" fill="#d8cfe6" text-anchor="middle">teal rim on the right edge</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd27a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57ebdb"/></marker></defs>
+<line x1="183" y1="34" x2="317" y2="108" stroke="#ffd27a" stroke-width="4" marker-end="url(#ah)"/>
+<text x="24" y="20" fill="#ffd27a">KEY: the two stage lamps and the follow-spot rig above the stage, upper left of the room - az 135, el 35, 3200 K</text>
+<line x1="940" y1="243" x2="691" y2="270" stroke="#57ebdb" stroke-width="4" marker-end="url(#ar)"/>
+<text x="948" y="162" fill="#57ebdb" text-anchor="end">RIM: the bar's teal back-shelf light,</text>
+<text x="948" y="180" fill="#57ebdb" text-anchor="end">from the right and slightly behind</text>
+<text x="948" y="198" fill="#57ebdb" text-anchor="end">az 10, el -20, 9000 K</text>
+<text x="12" y="564" fill="#ffffff" font-weight="bold">layers, back to front (band = share of the frame height)</text>
+<text x="12" y="586" fill="#d8cfe6">bg_room [0.00-1.00]: the bar room plate (unlit albedo) + its shade + its light layers</text>
+<text x="12" y="604" fill="#d8cfe6">bg_light_runtime [0.00-0.85]: neon flicker, bulb chase, stage beams, haze + dust in the beams, bottle glints, fan shadows</text>
+<text x="12" y="622" fill="#d8cfe6">board_frame [0.06-0.94]: the stage-frame around the reels (kept), its marquee bulbs</text>
+<text x="12" y="640" fill="#d8cfe6">board_back [0.10-0.90]: the dark navy reel window</text>
+<text x="12" y="658" fill="#d8cfe6">symbols [0.10-0.90]: H1-H7, L1, L3, L4, M (Gold Record), BS (FS), ES (XFS)</text>
+<text x="12" y="676" fill="#d8cfe6">board_fx [0.06-0.94]: win string (plucked guitar string), break kits, glow behind FS/XFS, spotlight (Encore)</text>
+<text x="12" y="694" fill="#d8cfe6">title_sign [0.10-0.45]: BROADWAY ON NASHVILLE neon sign right of the board (kept)</text>
+<text x="12" y="712" fill="#d8cfe6">hud [0.92-1.00]: the plain bet bar (kept exactly, owner rule)</text>
+<rect x="810" y="550" width="22" height="22" fill="rgb(120,102,168)"/><text x="838" y="566" fill="#d8cfe6">violet cel shadow</text>
+</svg>

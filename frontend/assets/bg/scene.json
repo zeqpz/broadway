@@ -3,127 +3,409 @@
   3840,
   2160
  ],
- "signs": [
+ "about": "Broadway v3 room light layers (tools/broadway/v3/bg_compose.py). Boxes are shares of the plate.",
+ "layers": [
   {
-   "name": "live_music",
-   "src": "bg/off_0.webp",
+   "id": "neon_live_music",
+   "src": "bg/neon_live_music.webp",
    "box": [
-    0.04531,
-    0.12685,
-    0.21146,
-    0.13056
+    0.0,
+    0.0,
+    0.34063,
+    0.42963
    ],
-   "area": 19550,
-   "cx": 0.151
+   "kind": "neon",
+   "stored": [
+    1308,
+    928
+   ],
+   "sign": "live_music"
   },
   {
-   "name": "guitar",
-   "src": "bg/off_1.webp",
+   "id": "neon_guitar",
+   "src": "bg/neon_guitar.webp",
    "box": [
-    0.27578,
-    0.17315,
-    0.07865,
-    0.34352
+    0.17969,
+    0.00185,
+    0.27005,
+    0.68611
    ],
-   "area": 15198,
-   "cx": 0.315
+   "kind": "neon",
+   "stored": [
+    1037,
+    1482
+   ],
+   "sign": "guitar"
   },
   {
-   "name": "honky_tonk",
-   "src": "bg/off_2.webp",
+   "id": "neon_honky_tonk",
+   "src": "bg/neon_honky_tonk.webp",
    "box": [
-    0.40729,
-    0.09444,
-    0.18021,
-    0.12593
+    0.3112,
+    0.0,
+    0.38438,
+    0.39306
    ],
-   "area": 13945,
-   "cx": 0.497
+   "kind": "neon",
+   "stored": [
+    1476,
+    849
+   ],
+   "sign": "honky_tonk"
   },
   {
-   "name": "boot",
-   "src": "bg/off_3.webp",
+   "id": "neon_boot",
+   "src": "bg/neon_boot.webp",
    "box": [
-    0.92161,
-    0.0875,
-    0.07839,
-    0.2625
+    0.82604,
+    0.0,
+    0.17396,
+    0.51759
    ],
-   "area": 14688,
-   "cx": 0.964
+   "kind": "neon",
+   "stored": [
+    668,
+    1118
+   ],
+   "sign": "boot"
   },
   {
-   "name": "bar",
-   "src": "bg/off_4.webp",
+   "id": "neon_bar",
+   "src": "bg/neon_bar.webp",
    "box": [
-    0.92161,
-    0.32824,
-    0.07839,
-    0.11435
+    0.84583,
+    0.15231,
+    0.15417,
+    0.46065
    ],
-   "area": 3780,
-   "cx": 0.964
-  }
- ],
- "bulbs": [
+   "kind": "neon",
+   "stored": [
+    592,
+    995
+   ],
+   "sign": "bar"
+  },
   {
+   "id": "sheen_live_music",
+   "src": "bg/sheen_live_music.webp",
+   "box": [
+    0.0,
+    0.69306,
+    0.33125,
+    0.30694
+   ],
+   "kind": "sheen",
+   "stored": [
+    636,
+    331
+   ],
+   "sign": "live_music"
+  },
+  {
+   "id": "sheen_guitar",
+   "src": "bg/sheen_guitar.webp",
+   "box": [
+    0.26849,
+    0.69259,
+    0.09583,
+    0.30741
+   ],
+   "kind": "sheen",
+   "stored": [
+    184,
+    332
+   ],
+   "sign": "guitar"
+  },
+  {
+   "id": "sheen_honky_tonk",
+   "src": "bg/sheen_honky_tonk.webp",
+   "box": [
+    0.35339,
+    0.69259,
+    0.3,
+    0.30741
+   ],
+   "kind": "sheen",
+   "stored": [
+    576,
+    332
+   ],
+   "sign": "honky_tonk"
+  },
+  {
+   "id": "sheen_boot",
+   "src": "bg/sheen_boot.webp",
+   "box": [
+    0.90755,
+    0.69398,
+    0.09245,
+    0.30602
+   ],
+   "kind": "sheen",
+   "stored": [
+    177,
+    330
+   ],
+   "sign": "boot"
+  },
+  {
+   "id": "sheen_bar",
+   "src": "bg/sheen_bar.webp",
+   "box": [
+    0.90495,
+    0.69398,
+    0.09505,
+    0.30602
+   ],
+   "kind": "sheen",
+   "stored": [
+    182,
+    330
+   ],
+   "sign": "bar"
+  },
+  {
+   "id": "bulbs_0",
    "src": "bg/bulbs_0.webp",
    "box": [
-    0.06328,
-    0.07685,
-    0.81146,
-    0.06389
-   ]
+    0.05729,
+    0.05556,
+    0.88464,
+    0.10417
+   ],
+   "kind": "bulbs",
+   "stored": [
+    1698,
+    112
+   ],
+   "group": 0
   },
   {
+   "id": "bulbs_1",
    "src": "bg/bulbs_1.webp",
    "box": [
-    0.12318,
-    0.07315,
-    0.80885,
-    0.06759
-   ]
+    0.11667,
+    0.06991,
+    0.70521,
+    0.08981
+   ],
+   "kind": "bulbs",
+   "stored": [
+    1354,
+    97
+   ],
+   "group": 1
   },
   {
+   "id": "bulbs_2",
    "src": "bg/bulbs_2.webp",
    "box": [
-    0.18333,
-    0.07222,
-    0.7526,
-    0.06852
-   ]
-  }
- ],
- "foot": [
+    0.17578,
+    0.05833,
+    0.70651,
+    0.10787
+   ],
+   "kind": "bulbs",
+   "stored": [
+    1356,
+    116
+   ],
+   "group": 2
+  },
   {
+   "id": "foot_0",
    "src": "bg/foot_0.webp",
    "box": [
-    0.00859,
-    0.73194,
-    0.18776,
-    0.05463
-   ]
+    0.0,
+    0.71157,
+    0.2474,
+    0.17315
+   ],
+   "kind": "foot",
+   "stored": [
+    475,
+    187
+   ],
+   "group": 0
   },
   {
+   "id": "foot_1",
    "src": "bg/foot_1.webp",
    "box": [
-    0.04271,
-    0.73194,
-    0.1862,
-    0.05463
+    0.02422,
+    0.71296,
+    0.25703,
+    0.17176
+   ],
+   "kind": "foot",
+   "stored": [
+    493,
+    185
+   ],
+   "group": 1
+  },
+  {
+   "id": "foot_2",
+   "src": "bg/foot_2.webp",
+   "box": [
+    0.05599,
+    0.7125,
+    0.15911,
+    0.17222
+   ],
+   "kind": "foot",
+   "stored": [
+    305,
+    186
+   ],
+   "group": 2
+  },
+  {
+   "id": "pool_lamp_pink",
+   "src": "bg/pool_lamp_pink.webp",
+   "box": [
+    0.0,
+    0.0,
+    0.34271,
+    0.86852
+   ],
+   "kind": "pool",
+   "stored": [
+    658,
+    938
+   ],
+   "lamp": "lamp_pink"
+  },
+  {
+   "id": "pool_lamp_blue",
+   "src": "bg/pool_lamp_blue.webp",
+   "box": [
+    0.0,
+    0.0,
+    0.31406,
+    0.75926
+   ],
+   "kind": "pool",
+   "stored": [
+    603,
+    820
+   ],
+   "lamp": "lamp_blue"
+  },
+  {
+   "id": "haze_0",
+   "src": "bg/haze_0.webp",
+   "box": [
+    0.00469,
+    0.08333,
+    0.29714,
+    0.62176
+   ],
+   "kind": "haze",
+   "stored": [
+    570,
+    671
    ]
   },
   {
-   "src": "bg/foot_2.webp",
+   "id": "haze_1",
+   "src": "bg/haze_1.webp",
    "box": [
-    0.07396,
-    0.73194,
-    0.1888,
-    0.05463
+    0.00547,
+    0.08056,
+    0.29583,
+    0.62315
+   ],
+   "kind": "haze",
+   "stored": [
+    568,
+    673
+   ]
+  },
+  {
+   "id": "juke_0",
+   "src": "bg/juke_0.webp",
+   "box": [
+    0.91615,
+    0.43241,
+    0.08385,
+    0.28981
+   ],
+   "kind": "juke",
+   "stored": [
+    161,
+    313
+   ],
+   "group": 0
+  },
+  {
+   "id": "juke_1",
+   "src": "bg/juke_1.webp",
+   "box": [
+    0.91615,
+    0.43241,
+    0.08385,
+    0.28981
+   ],
+   "kind": "juke",
+   "stored": [
+    161,
+    313
+   ],
+   "group": 1
+  },
+  {
+   "id": "juke_2",
+   "src": "bg/juke_2.webp",
+   "box": [
+    0.91615,
+    0.43241,
+    0.08385,
+    0.28981
+   ],
+   "kind": "juke",
+   "stored": [
+    161,
+    313
+   ],
+   "group": 2
+  }
+ ],
+ "beams": [
+  {
+   "id": "beam_lamp_pink",
+   "src": "bg/beam_lamp_pink.webp",
+   "lens": [
+    0.05,
+    0.12731
+   ],
+   "w": 0.16458,
+   "h": 0.60185,
+   "deg": -24,
+   "rgb": [
+    1.0,
+    0.31,
+    0.69
+   ]
+  },
+  {
+   "id": "beam_lamp_blue",
+   "src": "bg/beam_lamp_blue.webp",
+   "lens": [
+    0.24089,
+    0.12731
+   ],
+   "w": 0.16458,
+   "h": 0.60185,
+   "deg": 22,
+   "rgb": [
+    0.31,
+    0.71,
+    1.0
    ]
   }
  ],
- "sky": null,
  "props": {
   "fans": [
    [
@@ -137,21 +419,6 @@
     0.08073
    ]
   ],
-  "beams": [
-   [
-    0.05013,
-    0.12731,
-    -24,
-    "#FF4FB0"
-   ],
-   [
-    0.24089,
-    0.12731,
-    22,
-    "#4FB4FF"
-   ]
-  ],
-  "beam_len": 0.60185,
   "cone": [
    0.04557,
    0.21991,
@@ -190,13 +457,26 @@
    ]
   ]
  },
- "juke": {
-  "src": "bg/juke.webp",
-  "box": [
-   0.92552,
-   0.44213,
-   0.07448,
-   0.28843
-  ]
- }
+ "signs": [
+  {
+   "id": "live_music",
+   "cx": 0.1507
+  },
+  {
+   "id": "guitar",
+   "cx": 0.3147
+  },
+  {
+   "id": "honky_tonk",
+   "cx": 0.5034
+  },
+  {
+   "id": "boot",
+   "cx": 0.9663
+  },
+  {
+   "id": "bar",
+   "cx": 0.9654
+  }
+ ]
 }

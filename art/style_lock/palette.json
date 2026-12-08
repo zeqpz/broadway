@@ -1,0 +1,41 @@
+{
+  "about": "Broadway on Nashville v3 palette (Gate 6a). Core swatches have roles; 'extended' swatches are allowed inks for skin, food and metal so the 6b palette check does not flag them. Every unlit base is snapped to these inks (tools/broadway/v3/flatten.py).",
+  "core": [
+    {"name": "ink",          "hex": "#1c1411", "role": "outlines and darkest accents (warm brush ink, never pure black)"},
+    {"name": "honky navy",   "hex": "#1d2547", "role": "night, the reel window, deep cloth"},
+    {"name": "barn red",     "hex": "#c3322a", "role": "boots, picks, bull saddle, stools - the warm hero colour"},
+    {"name": "marquee gold", "hex": "#f0b23a", "role": "WIN ACCENT: gold records, bulbs, horseshoe, win string"},
+    {"name": "neon pink",    "hex": "#ff4fa0", "role": "FS ACCENT (bonus): FS neon, the bachelorette"},
+    {"name": "jukebox blue", "hex": "#35b2ff", "role": "XFS ACCENT (bonus): XFS neon, jukebox tubes"},
+    {"name": "tonk wood",    "hex": "#94562c", "role": "fiddle, banjo, floor, bar"},
+    {"name": "cream",        "hex": "#f4e7c9", "role": "white hats, bread, banjo head, paper"}
+  ],
+  "extended": [
+    {"name": "denim",        "hex": "#3e6cb0"},
+    {"name": "denim light",  "hex": "#7fa7dc"},
+    {"name": "skin light",   "hex": "#f2c19b"},
+    {"name": "skin mid",     "hex": "#d99a6c"},
+    {"name": "hair blond",   "hex": "#f6d36b"},
+    {"name": "hair brown",   "hex": "#7a4426"},
+    {"name": "beard grey",   "hex": "#d9d4cc"},
+    {"name": "pickle green", "hex": "#86ad3c"},
+    {"name": "chicken crust","hex": "#d4542a"},
+    {"name": "sauce",        "hex": "#e8401c"},
+    {"name": "flame yellow", "hex": "#ffd34a"},
+    {"name": "flame orange", "hex": "#ff8a24"},
+    {"name": "steel",        "hex": "#aeb8c2"},
+    {"name": "steel dark",   "hex": "#6e7884"},
+    {"name": "gold dark",    "hex": "#b8791f"},
+    {"name": "red dark",     "hex": "#8a1f1f"},
+    {"name": "pink light",   "hex": "#ffb3d6"},
+    {"name": "teal",         "hex": "#2fc9b9"},
+    {"name": "white",        "hex": "#fbf8f0"},
+    {"name": "bull brown",   "hex": "#a0582e"},
+    {"name": "plaid red",    "hex": "#d94a3a"},
+    {"name": "straw",        "hex": "#e0b65a"}
+  ],
+  "win_accent": "marquee gold",
+  "bonus_accents": {"FS": "neon pink", "XFS": "jukebox blue"},
+  "shadow_multiply": "#7866a8",
+  "rim": "#57ebdb"
+}

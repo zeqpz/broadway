@@ -1,0 +1,10 @@
+{
+ "about": "Gate 7 post for the base-game room plates (bg_compose.py). One file; applied to the shipped plates only.",
+ "unsharp": {
+  "radius": 1.4,
+  "percent": 45,
+  "threshold": 2
+ },
+ "saturation": 1.14,
+ "contrast": 1.05
+}

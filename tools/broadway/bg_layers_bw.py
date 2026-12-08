@@ -12,7 +12,7 @@ light. The lit room is the painting (assets/bonus_wall.webp, 3840 x 2160). Cut f
 and written with them (assets/bg/scene.json "props", fractions of the picture): where the pieces the page draws live
 go - the ceiling fans, the two stage lights and their beams, the dust in them, the glints on the bottles, the steam
 off the coffee pot (PROPS below, read off grids of the painting) and the gold records (found by their colour).
-  Xtreme: assets/bonus_wall_xtreme.webp (the rooftop, 4K) - its fireworks are drawn live by bgscene.js.
+  Xtreme: assets/bonus_wall_xtreme.webp (the rooftop, 4K) - its fireworks are a video loop (tools/broadway/v3/fireworks/; that folder also remakes the plate and the phone Xtreme plates without their painted bursts).
   Phones: assets/mobile/bg_portrait(_xtreme).webp and bg_landscape(_xtreme).webp (plates only, no layers).
 usage: python tools/broadway/bg_layers_bw.py"""
 import json, os, sys, time

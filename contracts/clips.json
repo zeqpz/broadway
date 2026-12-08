@@ -1,0 +1,407 @@
+{
+  "generated_by": "tools/broadway/v3/contracts3.py from tools/broadway/v3/rigs.py + rigs_specs.py",
+  "lighting": "art/lighting/rig.json (one rig: key upper left az 135 el 35, violet cel shadow, teal rim from the right)",
+  "fallbacks": {
+    "multi": "hit",
+    "appear": "land"
+  },
+  "clips": {
+    "H1": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "H2": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "H3": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "H4": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "H5": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "H6": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "H7": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "L1": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "L3": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "L4": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "M": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      },
+      "multi": {
+        "frames": 41,
+        "fps": 30,
+        "ms": 1367,
+        "loop": false,
+        "plays_on": "the Gold Record's Multi goes off (record and the boosted neighbours; neighbours play their hit)"
+      }
+    },
+    "BS": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    },
+    "ES": {
+      "idle": {
+        "frames": 72,
+        "fps": 30,
+        "ms": 2400,
+        "loop": true,
+        "plays_on": "resting on the board: one cycle now and then on its own clock (BS/ES: always, full speed)"
+      },
+      "land": {
+        "frames": 14,
+        "fps": 30,
+        "ms": 467,
+        "loop": false,
+        "plays_on": "every tile's drop-in (reveal, skip, tumble refill); frame 0 is the rest pose every clip starts and ends on"
+      },
+      "hit": {
+        "frames": 47,
+        "fps": 30,
+        "ms": 1567,
+        "loop": false,
+        "plays_on": "its cluster pays (winClipMs holds the moment until every tile has played through); then it breaks"
+      },
+      "appear": {
+        "frames": 25,
+        "fps": 30,
+        "ms": 833,
+        "loop": false,
+        "plays_on": "an Encore flip turns a symbol into this one (encoreShow)"
+      }
+    }
+  }
+}

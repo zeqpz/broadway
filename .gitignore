@@ -20,6 +20,8 @@ devtool-math/
 # Blender pipeline: renders and QA images are rebuilt from art/blender/symbols/*.blend (tools/blender/run.py)
 art/blender/renders/
 art/blender/qa/
+# v3 (tools/broadway/v3/symrig3.py renders them from art/blender/symbols3/*.blend; pack3.py packs them into frontend/assets/sym)
+art/blender/renders3/
 art/blender/plates/*_raw.png
 art/blender/plates/*_response.json
 *.blend1
@@ -42,3 +44,7 @@ art/outage-src/anchor/_*.jpg
 # the books (over GitHub's 100 MB limit; uploaded from disk) and their unpacked cache
 math-sdk/games/outage_5x5/library/publish_files/books_*.jsonl.zst
 math-sdk/games/outage_5x5/library/beta_cache/
+
+# Xtreme fireworks: frames and QA renders are rebuilt by tools/broadway/v3/fireworks/fw_sim.py
+art/fireworks/frames/
+art/fireworks/qa/
