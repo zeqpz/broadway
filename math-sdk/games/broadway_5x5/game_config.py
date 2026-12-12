@@ -160,15 +160,21 @@ class GameConfig(Config):
         # Encore (Broadway on Nashville, 2026-11-22; docs/BROADWAY.md "Encore"). When a spin's
         # cascade has ended on a board that pays nothing more (and no wincap), roll this chance:
         # the base game, a standard-bonus free spin, an Xtreme-bonus free spin. The Bonus Boost's
-        # spins are base spins. At most one Encore per spin / per free spin. The board qualifies
-        # (a low with 3+ copies) about 97% of the time, so these come ~1 base spin in 19, ~1 standard
-        # free spin in 6 (1.8 a 10-spin bonus) and ~1 Xtreme free spin in 5 (3.4 a 17-spin bonus).
-        # In a bonus an Encore carries about a third of the value, which is why the bonus Multi
-        # tables below lean smaller than Power Outage's; at 1/5 and 1/4 they would have to lean
-        # harder still.
-        self.encore_chance_base = 1 / 18
-        self.encore_chance_free = 1 / 6
-        self.encore_chance_extreme = 1 / 5
+        # spins are base spins. At most one Encore per spin / per free spin.
+        # Since 2026-12-11 every Encore pays (game_executables.try_encore draws only a swap that makes
+        # a paying cluster; owner: "make sure the encore ... gives wins by creating lines / wins").
+        # Before, it came ~1 base spin in 19, ~1 standard free spin in 6 and ~1 Xtreme free spin in 5,
+        # and only 11-16% of those paid. A paying one is worth ~12x in a base spin, ~109x in a
+        # standard free spin and ~263x in an Xtreme one (the bonus's cell values), so at the old odds
+        # the Encore alone came to more than the base game's whole return and ~1.7x a buy's price
+        # (tuning sims: 96,000 base, 16,000 + 16,000 buys). These odds keep its share of the return
+        # where the 2026-11-22 design had it (~0.1 of a base spin, ~a third of a buy), so a paying
+        # Encore comes about as often as before - the ones that paid nothing are gone. In a bonus
+        # it still carries about a third of the value, which is why the bonus Multi tables below
+        # lean smaller than Power Outage's.
+        self.encore_chance_base = 1 / 90
+        self.encore_chance_free = 1 / 32
+        self.encore_chance_extreme = 1 / 32
         # the source: one of these lows that has at least encore_min_copies copies on the board,
         # picked in proportion to its count; every copy turns into the target premium
         self.encore_sources = ("L1", "L3", "L4")

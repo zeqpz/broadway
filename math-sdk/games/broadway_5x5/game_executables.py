@@ -250,15 +250,47 @@ class GameExecutables(GameCalculations):
             return self.config.encore_chance_extreme
         return self.config.encore_chance_free
 
+    def encore_pays(self, source: str, target: str) -> bool:
+        """Would turning every `source` on the board into `target` make a paying cluster of `target`?
+        (a group of `target` joined side to side, the converted cells and the copies already there,
+        big enough to be in the paytable)"""
+        names = [[sym.name for sym in column] for column in self.board]
+        for column in names:
+            for c, name in enumerate(column):
+                if name == source:
+                    column[c] = target
+        seen = set()
+        for r0, column in enumerate(names):
+            for c0, name in enumerate(column):
+                if name != target or (r0, c0) in seen:
+                    continue
+                stack, size = [(r0, c0)], 0
+                seen.add((r0, c0))
+                while stack:
+                    r, c = stack.pop()
+                    size += 1
+                    for rr, cc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                        if 0 <= rr < len(names) and 0 <= cc < len(names[rr]) and (rr, cc) not in seen \
+                                and names[rr][cc] == target:
+                            seen.add((rr, cc))
+                            stack.append((rr, cc))
+                if (size, target) in self.config.paytable:
+                    return True
+        return False
+
     def try_encore(self) -> bool:
         """The Encore, rolled once a spin's cascade has ended on a board that pays nothing more.
 
         Source: one low (encore_sources) with at least encore_min_copies copies on the visible
-        board, picked in proportion to its count. Target: a premium by encore_target_weights.
-        Every source cell turns into the target - nothing else on the board is touched, so a
-        scatter or a Gold Record can never be converted. Emits the encore event and records the
-        force key {"symbol": "encore", "kind": cells}. Returns True if it happened; the caller
-        then runs the follow-up cascade.
+        board; target: a premium. Every source cell turns into the target - nothing else on the
+        board is touched, so a scatter or a Gold Record can never be converted.
+        It always pays (owner, 2026-12-11: "make sure the encore ... gives wins by creating
+        lines / wins"; before, about 4 Encores in 5 changed the board and paid nothing): only the
+        source/target pairs whose conversion makes a paying cluster of the target are drawn from,
+        each weighted by the source's count x the target's encore_target_weights; a board where no
+        pair pays gets no Encore. Emits the encore event and records the force key
+        {"symbol": "encore", "kind": cells}. Returns True if it happened; the caller then runs the
+        follow-up cascade, which pays that cluster first.
         """
         if self.wincap_triggered or random.random() >= self.encore_chance():
             return False
@@ -270,8 +302,11 @@ class GameExecutables(GameCalculations):
         eligible = {s: counts[s] for s in self.config.encore_sources if counts.get(s, 0) >= self.config.encore_min_copies}
         if not eligible:
             return False
-        source = get_random_outcome(eligible)
-        target = get_random_outcome(self.config.encore_target_weights)
+        paying = {(s, t): n * w for s, n in eligible.items() for t, w in self.config.encore_target_weights.items()
+                  if self.encore_pays(s, t)}
+        if not paying:
+            return False
+        source, target = get_random_outcome(paying)
         cells = [
             (r, c)
             for r, column in enumerate(self.board)

@@ -41,11 +41,20 @@ leave and the refill is paid again. There are no paylines and no wild.
 When a spin's cascade has ended on a board that pays nothing more and holds no Gold Record (not on the
 wincap, not with the tumble budget spent), a roll can start an Encore:
 
-* chance `encore_chance_base` 1/18 (base and Bonus Boost spins), `encore_chance_free` 1/6 (standard
-  free spins), `encore_chance_extreme` 1/5 (Xtreme free spins);
-* source: one of L1/L3/L4 with at least 3 copies on the board (`encore_min_copies`), picked in
-  proportion to its count; target: a premium by `encore_target_weights` (H1 4, H2 8, H3 12, H4 14,
-  H5 18, H6 20, H7 24 - H1 the rarest);
+* chance `encore_chance_base` 1/90 (base and Bonus Boost spins), `encore_chance_free` 1/32 (standard
+  free spins), `encore_chance_extreme` 1/32 (Xtreme free spins);
+* **it always pays** (2026-12-11, owner: "make sure the encore is actually in the math and gives wins by
+  creating lines / wins"): of every (source, target) pair - source one of L1/L3/L4 with at least 3 copies
+  on the board (`encore_min_copies`), target a premium - only those whose swap makes a cluster of the
+  target big enough to pay (`encore_pays`: the converted cells joined side to side with the copies already
+  there, 5 or more) can be drawn, each weighted by the source's count x the target's
+  `encore_target_weights` (H1 4, H2 8, H3 12, H4 14, H5 18, H6 20, H7 24 - H1 the rarest). A board where
+  no pair pays gets no Encore. Before, the source and target were drawn blind and only 11-16% of Encores
+  paid; a paying one is worth ~12x in a base spin, ~110x in a standard free spin and ~260x in an Xtreme
+  one, so at the old odds (1/18, 1/6, 1/5) the Encore alone came to more than the base game's whole
+  return and ~1.7x a buy's price. The new odds keep its share where the first design had it: a paying
+  Encore about as often as before, and no empty ones (tuning sims, 16,000 per buy: bonus pool 1.04 of its
+  price, Xtreme 1.01);
 * every source cell turns into the target (scatters and Gold Records are never converted), the event
   `{"type": "encore", "from": src, "to": tgt, "positions": [{"reel", "row"}...]}` (rows +1 for the
   padding, like every positional event) is written after the cascade's closing `setWin`/`setTotalWin`,
@@ -96,7 +105,7 @@ the bet - the RGS's granularity - with nothing rounded.
 
 A bonus plays exactly the spins its trigger awarded (no retriggers, no meter). Standard: `FR0`,
 `booster_mults_free` (~2.5x a Gold Record). Xtreme: `FRE`, `booster_mults_extreme` (~4.0x, every value
-2x or more). A Hit Parade on about one free spin in six, an Encore on one in six / one in five.
+2x or more). A Hit Parade on about one free spin in six, an Encore (always paying) on about one in 35.
 
 ## Running
 

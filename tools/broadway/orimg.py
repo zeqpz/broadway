@@ -8,8 +8,10 @@ import argparse, base64, json, os, sys, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KEY_FILE = os.path.join(os.path.expanduser("~"), "Documents", "gamdevkey.txt")
-if not os.path.exists(KEY_FILE):   # the other machines' place for it (the docstring's)
-    KEY_FILE = os.path.join(os.path.expanduser("~"), ".fallslots", "openrouter-key.txt")
+for _alt in (os.path.join(".fallslots", "openrouter-key.txt"),    # the other machines' places for it (the docstring's,
+             os.path.join(".xmasslot", "openrouter-key.txt")):    # and the Slay Ride machine's, 2026-12-11)
+    if not os.path.exists(KEY_FILE):
+        KEY_FILE = os.path.join(os.path.expanduser("~"), _alt)
 LOG = os.path.join(ROOT, "art", "broadway-src", "log.jsonl")
 
 

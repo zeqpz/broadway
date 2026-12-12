@@ -176,7 +176,7 @@ const RULES = (() => {
 
 <section>
   <h4>${t("Encore")}</h4>
-  <p>${t("When a spin's tumbles are over and the board {pays|wins} nothing more, the crowd can call an Encore. The spotlight picks a top symbol (The Crooner, The Bachelorette, The Fiddler, Mechanical Bull, Hot Chicken, Rhinestone Boot or Banjo) and every copy of one regular symbol (Horseshoe, Guitar Pick or Harmonica) that has at least 3 copies on the board turns into it. Scatters and Gold Records never change. The new board is then {paid|counted} like any other: its clusters pay through the values on their cells, Gold Records go off and the tumbles carry on.")}</p>
+  <p>${t("When a spin's tumbles are over and the board {pays|wins} nothing more, the crowd can call an Encore. The spotlight picks a top symbol (The Crooner, The Bachelorette, The Fiddler, Mechanical Bull, Hot Chicken, Rhinestone Boot or Banjo) and every copy of one regular symbol (Horseshoe, Guitar Pick or Harmonica) that has at least 3 copies on the board turns into it. The spotlight only ever picks a swap that makes a cluster of 5 or more of the top symbol, so every Encore pays; on a board where no swap would, no Encore comes. Scatters and Gold Records never change. The new board is then {paid|counted} like any other: its clusters pay through the values on their cells, Gold Records go off and the tumbles carry on.")}</p>
   <p>${t("An Encore can come on any spin, winning or losing, at most once per spin (once per free spin in a bonus), and more often in the bonus than in the base game. It is part of the outcome of the spin: it never changes what the spin costs.")}</p>
 </section>
 

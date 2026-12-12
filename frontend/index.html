@@ -42,7 +42,7 @@ document.documentElement.classList.toggle("mobart", window.MOBART);
 // them as it scaled the full files down (tools/nola/make_mobile_art.py JOBS3). Every <img> the script makes takes the
 // copy (the src setter below), the stylesheet's pictures are pointed at it before the body is parsed, and the templates
 // that write <img> tags call mobArt themselves.
-window.MOBART_ART = /^(.*?)assets\/(frame|board_back|title_logo|feature_box|bonus_btn_text|bonus_btn_bg|xbonus_text|tier_bg|total_bg|big_win|mega_win|xtreme_win|total_win|info_panel|bonus_panel|bonus\/banner_(?:fs|xfs|boost)|flat\/(?:BS|ES)|vnum\/border)\.webp$/;
+window.MOBART_ART = /^(.*?)assets\/(frame|board_back|title_logo|feature_(?:box|gold|encore|fs)|bonus_btn_text|bonus_btn_bg|xbonus_text|tier_bg|total_bg|big_win|mega_win|xtreme_win|total_win|info_panel|bonus_panel|bonus\/banner_(?:fs|xfs|boost)|flat\/(?:BS|ES)|vnum\/border)\.webp$/;
 window.mobArt = u => {
   const m = window.MOBART && typeof u === "string" && window.MOBART_ART.exec(u);
   return m ? m[1] + "assets/mobile/lite/" + m[2] + ".webp" : u;
@@ -817,8 +817,8 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
      running off the side (a centred flex item is otherwise as wide as its contents) */
   .fboxes { display: flex; gap: 2.4vw; align-items: stretch; justify-content: center; flex-wrap: wrap; width: 100%; }
   .fbox {
-    position: relative; width: clamp(150px, 26vw, 340px); aspect-ratio: 560 / 716; flex: none; container-type: inline-size;
-    background: url("assets/feature_box.webp") center / 100% 100% no-repeat;
+    position: relative; width: clamp(150px, 26vw, 340px); aspect-ratio: 3 / 4; flex: none; container-type: inline-size;
+    background: center / 100% 100% no-repeat;   /* each card's own painting (--card, below) */
     filter: drop-shadow(0 10px 18px rgba(0,0,0,.65));
     transition: scale .25s cubic-bezier(.2,.9,.3,1.3), filter .25s ease;
     animation: fdrift 4.6s ease-in-out infinite;
@@ -844,8 +844,8 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: radial-gradient(circle at calc(50% + var(--mx) * 100%) calc(50% + var(--my) * 100%),
       rgba(255,255,255,.32) 0%, rgba(255,255,255,.1) 26%, rgba(255,255,255,0) 56%);
-    -webkit-mask: url("assets/feature_box.webp") center / 100% 100% no-repeat;
-    mask: url("assets/feature_box.webp") center / 100% 100% no-repeat;
+    -webkit-mask: center / 100% 100% no-repeat;
+    mask: center / 100% 100% no-repeat;
     mix-blend-mode: screen; opacity: var(--glare);
   }
   /* percentages here are of the plate itself, so the band and the frayed edge stay clear */
@@ -905,7 +905,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
     100% { opacity: 1; transform: none; }
   }
   @media (orientation: landscape) {
-    .fbox { width: min(clamp(150px, 26vw, 340px), calc((100vh - 51vh - 48px) * 560 / 716)); }
+    .fbox { width: min(clamp(150px, 26vw, 340px), calc((100vh - 51vh - 48px) * 3 / 4)); }
   }
   @media (orientation: portrait) { .features .ftitle { height: auto; width: min(92vw, 640px); max-width: none; } }
   @container (max-width: 230px) {
@@ -1024,7 +1024,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   @media (max-height: 520px) {
     .features { padding: 2.5vh 3vw; gap: 1.5vh; overflow: hidden; justify-content: center; }
     .fboxes { flex-wrap: nowrap; gap: 1.8vw; }
-    .fbox { width: min(30vw, calc((100vh - 15vh - 44px - 21vh) * 560 / 716)); }
+    .fbox { width: min(30vw, calc((100vh - 15vh - 44px - 21vh) * 3 / 4)); }
     .features .ftitle { height: 19vh; margin-bottom: 0; }
     .features .fcont { position: static; font-size: clamp(11px, 4.2vh, 20px); }
     .features .fcont .fhit { padding: .35em 1.2em; }
@@ -1495,8 +1495,6 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   .board .sprayrim.framefx { translate: var(--fx, 0px) var(--fy, 0px); rotate: var(--fr, 0deg); scale: var(--fsx, 1) var(--fsy, 1); }
   /* the live outlines (sprayrim.js) take over from the painted ones: each art without its outline */
   html.sprayfx .bonuspanel { background-image: url("assets/rim/bonus_panel.webp"); }
-  html.sprayfx .fbox { background-image: url("assets/rim/feature_box.webp"); }
-  html.sprayfx .fbox::after { -webkit-mask-image: url("assets/rim/feature_box.webp"); mask-image: url("assets/rim/feature_box.webp"); }
   html.sprayfx .bonusintro .bhow { border-image-source: url("assets/rim/info_panel.webp"); }
   html.sprayfx .winpop::before { background-image: url("assets/rim/win_box.webp"); }
   html.sprayfx #bonusBetUp { background-image: url("assets/rim/hud_plus.webp"); }
@@ -3313,8 +3311,8 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   #bgscene .bgbeam .spot { position: absolute; left: -6%; top: 6%; width: 30%; height: 88%; border-radius: 50%;
     background: radial-gradient(closest-side, rgba(255, 252, 230, .55), rgba(255, 240, 190, .22) 50%, rgba(255, 236, 180, 0)); }
   #bgscene .bgbeam.left .spot { left: auto; right: -6%; }
-  /* the Xtreme Bonus: the red emergency room (its own painting), its alarm beacon turning on the ceiling */
-  body.xtreme #bgscene { background-image: url("assets/bonus_wall_xtreme.webp"); }
+  /* both bonuses (owner, 2026-12-11; it was the Xtreme Bonus's alone): the rooftop stage (its own painting) - body.roof */
+  body.roof #bgscene { background-image: url("assets/bonus_wall_xtreme.webp"); }
   #bgscene.xtreme .bgsky, #bgscene.xtreme .bglight, #bgscene.xtreme .bgchand { display: none; }
   #bgscene .bgbeacon { z-index: 4; width: 0; height: 0; display: none; }
   #bgscene.xtreme .bgbeacon { display: block; }
@@ -3419,19 +3417,19 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
     filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6));
   }
   .fbox .fmult { text-shadow: none; }
-  /* the voodoo numerals, one class a glyph (tools/nola/vnum.py writes the aspect ratios) */
-  .vg.g-x { --vgm: url("assets/vnum/x.webp"); aspect-ratio: 195 / 256; background-image: url("assets/vnum/ink_x.webp"), var(--vg-fill); }
-  .vg.g-0 { --vgm: url("assets/vnum/0.webp"); aspect-ratio: 207 / 256; background-image: url("assets/vnum/ink_0.webp"), var(--vg-fill); }
-  .vg.g-1 { --vgm: url("assets/vnum/1.webp"); aspect-ratio: 155 / 256; background-image: url("assets/vnum/ink_1.webp"), var(--vg-fill); }
-  .vg.g-2 { --vgm: url("assets/vnum/2.webp"); aspect-ratio: 202 / 256; background-image: url("assets/vnum/ink_2.webp"), var(--vg-fill); }
-  .vg.g-3 { --vgm: url("assets/vnum/3.webp"); aspect-ratio: 202 / 256; background-image: url("assets/vnum/ink_3.webp"), var(--vg-fill); }
-  .vg.g-4 { --vgm: url("assets/vnum/4.webp"); aspect-ratio: 215 / 256; background-image: url("assets/vnum/ink_4.webp"), var(--vg-fill); }
-  .vg.g-5 { --vgm: url("assets/vnum/5.webp"); aspect-ratio: 200 / 256; background-image: url("assets/vnum/ink_5.webp"), var(--vg-fill); }
-  .vg.g-6 { --vgm: url("assets/vnum/6.webp"); aspect-ratio: 211 / 256; background-image: url("assets/vnum/ink_6.webp"), var(--vg-fill); }
-  .vg.g-7 { --vgm: url("assets/vnum/7.webp"); aspect-ratio: 197 / 256; background-image: url("assets/vnum/ink_7.webp"), var(--vg-fill); }
-  .vg.g-8 { --vgm: url("assets/vnum/8.webp"); aspect-ratio: 210 / 256; background-image: url("assets/vnum/ink_8.webp"), var(--vg-fill); }
+  /* the Multi numerals (Western wood type since 2026-12-11), one class a glyph (tools/broadway/vnum.py writes the aspect ratios) */
+  .vg.g-x { --vgm: url("assets/vnum/x.webp"); aspect-ratio: 199 / 256; background-image: url("assets/vnum/ink_x.webp"), var(--vg-fill); }
+  .vg.g-0 { --vgm: url("assets/vnum/0.webp"); aspect-ratio: 208 / 256; background-image: url("assets/vnum/ink_0.webp"), var(--vg-fill); }
+  .vg.g-1 { --vgm: url("assets/vnum/1.webp"); aspect-ratio: 166 / 256; background-image: url("assets/vnum/ink_1.webp"), var(--vg-fill); }
+  .vg.g-2 { --vgm: url("assets/vnum/2.webp"); aspect-ratio: 193 / 256; background-image: url("assets/vnum/ink_2.webp"), var(--vg-fill); }
+  .vg.g-3 { --vgm: url("assets/vnum/3.webp"); aspect-ratio: 188 / 256; background-image: url("assets/vnum/ink_3.webp"), var(--vg-fill); }
+  .vg.g-4 { --vgm: url("assets/vnum/4.webp"); aspect-ratio: 195 / 256; background-image: url("assets/vnum/ink_4.webp"), var(--vg-fill); }
+  .vg.g-5 { --vgm: url("assets/vnum/5.webp"); aspect-ratio: 186 / 256; background-image: url("assets/vnum/ink_5.webp"), var(--vg-fill); }
+  .vg.g-6 { --vgm: url("assets/vnum/6.webp"); aspect-ratio: 206 / 256; background-image: url("assets/vnum/ink_6.webp"), var(--vg-fill); }
+  .vg.g-7 { --vgm: url("assets/vnum/7.webp"); aspect-ratio: 190 / 256; background-image: url("assets/vnum/ink_7.webp"), var(--vg-fill); }
+  .vg.g-8 { --vgm: url("assets/vnum/8.webp"); aspect-ratio: 205 / 256; background-image: url("assets/vnum/ink_8.webp"), var(--vg-fill); }
   .vg.g-9 { --vgm: url("assets/vnum/9.webp"); aspect-ratio: 200 / 256; background-image: url("assets/vnum/ink_9.webp"), var(--vg-fill); }
-  .vg.g-dot { --vgm: url("assets/vnum/dot.webp"); aspect-ratio: 90 / 256; background-image: url("assets/vnum/ink_dot.webp"), var(--vg-fill); }
+  .vg.g-dot { --vgm: url("assets/vnum/dot.webp"); aspect-ratio: 89 / 256; background-image: url("assets/vnum/ink_dot.webp"), var(--vg-fill); }
   /* the glyphs are separate pictures: one centred row, not a grid row each */
   .multlayer .gmult { display: flex !important; align-items: center; justify-content: center; }
   .cell.booster .multface .mv { display: inline-flex !important; align-items: center; font-size: 30px; }
@@ -3560,18 +3558,64 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   html.mobart .fbar.fb-left { left: calc(18px - (100% - 36px) * 0.11597 + (100% - 36px) / 0.8114 * 0.00000); top: calc(18px - (100% - 36px) * 0.15522 + (100% - 36px) / 0.7639 * 0.12213); width: calc((100% - 36px) / 0.8114 * 0.09929); height: calc((100% - 36px) / 0.7639 * 0.75654); }
   html.mobart .fbar.fb-right { left: calc(18px - (100% - 36px) * 0.11597 + (100% - 36px) / 0.8114 * 0.90000); top: calc(18px - (100% - 36px) * 0.15522 + (100% - 36px) / 0.7639 * 0.12213); width: calc((100% - 36px) / 0.8114 * 0.10000); height: calc((100% - 36px) / 0.7639 * 0.75654); }
   /* ---- Power Outage review fixes (2026-11-18) ---- */
-  /* the feature cards are cream: navy lettering without the black outline, the title in the card's yellow band
-     (feature_box.webp: the band runs 3.4%-14.5% down the card) */
-  .fbox .fin { left: 10%; right: 10%; top: 3.35%; bottom: 7%; }
-  .fbox h3 { order: -1; flex: none; height: 14.2cqw; margin: 0 0 3.5cqw; display: flex; align-items: center; justify-content: center;
-    color: #141B33; -webkit-text-stroke: 0; text-shadow: none; font-size: 6.2cqw; }
+  /* The feature cards, painted (owner, 2026-12-11: "the 3 boxes in the introduction should be generated";
+     tools/broadway/gen_polish_bw.py): the Gold Record's walnut sign board with its marquee bulbs, the Encore's red stage
+     curtain, a jukebox for the free spins. Each card's title sits on its painted plate (--pl/--pr/--pt/--ph) and its
+     icon and text on its cream panel (--fl/--fr/--ft/--fb): the boxes are art/broadway-src/ui/cards_layout.json, as
+     shares of the card. The lettering on the panel stays navy without the black outline. */
+  .fbox { background-image: var(--card); }
+  .fbox::after { -webkit-mask-image: var(--card); mask-image: var(--card); }
+  .fbox.fb-gold { --card: url("assets/feature_gold.webp");
+    --pl: 8.1%; --pr: 8.1%; --pt: 7.2%; --ph: 8.5%; --fl: 10%; --fr: 10%; --ft: 20.5%; --fb: 8.7%; }
+  .fbox.fb-encore { --card: url("assets/feature_encore.webp");
+    --pl: 14%; --pr: 14%; --pt: 4.3%; --ph: 8.6%; --fl: 15.9%; --fr: 15.9%; --ft: 22%; --fb: 9.1%; }
+  .fbox.fb-fs { --card: url("assets/feature_fs.webp");
+    --pl: 15.2%; --pr: 15.7%; --pt: 24.3%; --ph: 7.7%; --fl: 15%; --fr: 15.5%; --ft: 35.3%; --fb: 12.3%; }
+  .fbox .fin { left: var(--fl); right: var(--fr); top: var(--ft); bottom: var(--fb); padding: 3cqw 3.2cqw; box-sizing: border-box;
+    justify-content: center; gap: 2.2cqw; }
+  .fbox > h3 { position: absolute; z-index: 2; left: var(--pl); right: var(--pr); top: var(--pt); height: var(--ph); margin: 0;
+    padding: 0 3cqw; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 4.8cqw; letter-spacing: .07em; line-height: 1.05; -webkit-text-stroke: 0;
+    translate: calc(var(--mx) * 10px) calc(var(--my) * 8px); }   /* it rides the tilt with the panel's contents */
+  .fbox.fb-gold > h3 { color: #3A1F0B; text-shadow: 0 .3cqw 0 rgba(255, 240, 190, .6); }    /* stamped into the brass */
+  .fbox.fb-encore > h3 { color: #FFE3A0; text-shadow: 0 .35cqw 0 #3A0C0C; }                 /* gold leaf on the velvet */
+  .fbox.fb-fs > h3 { color: #FFF2FA; text-shadow: 0 0 .5cqw #FF3FA4, 0 0 1.4cqw #FF3FA4; font-size: 4.3cqw; }   /* lit in the glass */
+  .fbox .ficon { margin: 0; }
+  .fbox.fb-fs .ficon { width: 38%; }
   .fbox p { color: #232a45; -webkit-text-stroke: 0; text-shadow: none; font-weight: 600; }
   .fbox p b { color: #B4410A; }
   .fbox .ficon img { filter: none; }
-  @container (max-width: 230px) {   /* a small card (phones): the title stays in the band */
-    .fbox .fin { justify-content: flex-start; }
-    .fbox h3 { margin-top: 0; font-size: 6.6cqw; }
-    .fbox .ficon { margin-top: 3cqw; }
+  /* The cards' lights (tools/broadway/gen_polish_bw.py lights: each painting's own bulbs and tubes, cut out as layers):
+     the bulbs chase round the Gold Record's sign board and along the Encore's footlights - an OFF layer dims them all,
+     three LIT layers (every third bulb, with its warm bloom) take turns, faster under the mouse - and the jukebox's
+     neon hums, and stutters now and then. Desktop only: phones and reduced motion keep the painting, every light on. */
+  .fbox .fl { position: absolute; inset: 0; pointer-events: none; background: center / 100% 100% no-repeat; }
+  .fbox.fb-gold .fl-off { background-image: url("assets/feature_fx/gold_off.webp"); }
+  .fbox.fb-gold .fl-a { background-image: url("assets/feature_fx/gold_a.webp"); }
+  .fbox.fb-gold .fl-b { background-image: url("assets/feature_fx/gold_b.webp"); }
+  .fbox.fb-gold .fl-c { background-image: url("assets/feature_fx/gold_c.webp"); }
+  .fbox.fb-encore .fl-off { background-image: url("assets/feature_fx/encore_off.webp"); }
+  .fbox.fb-encore .fl-a { background-image: url("assets/feature_fx/encore_a.webp"); }
+  .fbox.fb-encore .fl-b { background-image: url("assets/feature_fx/encore_b.webp"); }
+  .fbox.fb-encore .fl-c { background-image: url("assets/feature_fx/encore_c.webp"); }
+  .fbox .fl-a, .fbox .fl-b, .fbox .fl-c { opacity: 0; animation: flchase 1.2s linear infinite; }
+  .fbox .fl-b { animation-delay: -.8s; }   /* a, then b, then c: the light runs round */
+  .fbox .fl-c { animation-delay: -.4s; }
+  .fbox:hover .fl-a, .fbox:hover .fl-b, .fbox:hover .fl-c { animation-duration: .6s; }
+  @keyframes flchase { 0%, 33% { opacity: 1; } 33.4%, 100% { opacity: 0; } }
+  .fbox.fb-fs .fl-off { background-image: url("assets/feature_fx/fs_off.webp"); opacity: 0; animation: flstutter 7.3s linear infinite; }
+  .fbox.fb-fs .fl-glow { background-image: url("assets/feature_fx/fs_glow.webp"); mix-blend-mode: screen;
+    animation: flneon 7.3s linear infinite; }
+  @keyframes flneon { 0% { opacity: .82; } 12% { opacity: 1; } 24% { opacity: .86; } 36% { opacity: 1; } 48% { opacity: .84; }
+    60% { opacity: 1; } 60.6% { opacity: .05; } 61.6% { opacity: .9; } 62.4% { opacity: .05; } 63.2% { opacity: 1; }
+    76% { opacity: .86; } 88% { opacity: 1; } 100% { opacity: .82; } }
+  @keyframes flstutter { 0%, 60% { opacity: 0; } 60.6% { opacity: 1; } 61.6% { opacity: 0; } 62.4% { opacity: 1; } 63.2%, 100% { opacity: 0; } }
+  html.mob .fbox .fl { display: none; }
+  @media (prefers-reduced-motion: reduce) { .fbox .fl { display: none; } }
+  @container (max-width: 230px) {   /* a small card (phones) */
+    .fbox > h3 { font-size: 5.4cqw; margin: 0; }
+    .fbox.fb-fs > h3 { font-size: 5cqw; }
+    .fbox .ficon { width: 58%; }
   }
   /* (owner, 2026-11-18) every intro card has its description at every size: the full one on a big card, a short one
      at a size that reads (min 10px) where the card is small - a laptop's or a phone's - instead of none or 9px type */
@@ -3640,15 +3684,16 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
   .fbox .fmult { filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--heat, #F0B23A) 85%, #fff)); }
   @media (prefers-reduced-motion: reduce) { .multlayer .gmult::before, .multlayer .gmult .vg, .cell.booster .multface .mv,
     .cell.booster .multface .mv .vg, .bonusbtn::after { animation: none; } }
-  /* the Xtreme Bonus's red emergency room: on its intro screen and on phones too */
-  .bonusintro.x .wall { background-image: url("assets/bonus_wall_xtreme.webp") !important; }
+  /* the rooftop: on both bonuses' intro screens and on phones too (owner, 2026-12-11: "the xtreme bonus background
+     for both bonuses") */
+  .bonusintro .wall { background-image: url("assets/bonus_wall_xtreme.webp") !important; }
   /* desktop: the fireworks show's still screened over the rooftop (behind the board bgscene.js plays the live loop) */
-  html:not(.mob) .bonusintro.x .wall { background-image: url("assets/bg/xtreme_fireworks.webp"), url("assets/bonus_wall_xtreme.webp") !important;
+  html:not(.mob) .bonusintro .wall { background-image: url("assets/bg/xtreme_fireworks.webp"), url("assets/bonus_wall_xtreme.webp") !important;
     background-blend-mode: screen, normal; }
-  html.mob body.xtreme #bgwall { background-image: url("assets/mobile/bg_portrait_xtreme.webp") !important; }
-  html.mob body.xtreme .bonusintro.x .wall { background-image: url("assets/mobile/bg_portrait_xtreme.webp") !important; }
+  html.mob body.roof #bgwall { background-image: url("assets/mobile/bg_portrait_xtreme.webp") !important; }
+  html.mob .bonusintro .wall { background-image: url("assets/mobile/bg_portrait_xtreme.webp") !important; }
   @media (orientation: landscape) {
-    html.mob body.xtreme #bgwall, html.mob body.xtreme .bonusintro.x .wall { background-image: url("assets/mobile/bg_landscape_xtreme.webp") !important; }
+    html.mob body.roof #bgwall, html.mob .bonusintro .wall { background-image: url("assets/mobile/bg_landscape_xtreme.webp") !important; }
   }
   /* ---- owner pass 4 (2026-11-18) ---- */
   /* the frayed wire's sparks: the frame's own box, over the frame (frontend/spark.js draws in it) */
@@ -3778,7 +3823,7 @@ addEventListener("webglcontextlost", () => gfxLow("a WebGL context was lost"), t
 <script>
 // (phone art) the stylesheet's pictures with a phone copy point at it before anything has asked for them
 if (window.MOBART) (() => {
-  const re = /assets\/(feature_box|bonus_btn_text|bonus_btn_bg|xbonus_text|tier_bg|total_bg|big_win|mega_win|xtreme_win|total_win|info_panel|bonus_panel|bonus\/banner_(?:fs|xfs|boost)|flat\/(?:BS|ES)|vnum\/border)\.webp/g;
+  const re = /assets\/(feature_(?:box|gold|encore|fs)|bonus_btn_text|bonus_btn_bg|xbonus_text|tier_bg|total_bg|big_win|mega_win|xtreme_win|total_win|info_panel|bonus_panel|bonus\/banner_(?:fs|xfs|boost)|flat\/(?:BS|ES)|vnum\/border)\.webp/g;
   const walk = rules => {
     for (const r of rules) {
       const st = r.style;
@@ -3965,7 +4010,7 @@ if (window.MOBART) (() => {
         idle();
         addEventListener("bgpower", () => { if (!busy) play([[110, 0], [80, 1], [110, 0], [80, 1], [90, 0], [60, 1]]); });
       } else if (sign.parentNode) sign.style.setProperty("--ge", 1);
-      // the Xtreme Bonus's rooftop is fetched while the base game plays, so it is there the moment the bonus lands
+      // the bonuses' rooftop is fetched while the base game plays, so it is there the moment a bonus lands
       if (!window.MOBILE) setTimeout(() => { new Image().src = "assets/bonus_wall_xtreme.webp"; new Image().src = "assets/bg/xtreme_fireworks.webp"; }, 8000); }
     </script>
     <div class="ticker" id="ticker"></div>
@@ -4373,7 +4418,7 @@ function wander(targets, frames, { seg = 6, rate = 8 } = {}) {
 // art keeps its painted outlines.
 const RIM_SLICE_INFO = [.049, .0625, .049, .0625], RIM_SLICE_AUTO = [.09, .09, .09, .09];
 const RIM_RULES = [   // shadow: [down, blur, alpha], the drop shadow the art had in CSS
-  { sel: ".fbox", art: "feature_box", fit: "stretch", flameK: 1.3, shadow: [10, 18, .65], flare: .7 },   // stoked under the mouse (runFeatures)
+  // (the intro cards left the list on 2026-12-11: each is its own painting now, with its own painted rim)
 ];
 function startRims() {
   // Voodoo on Bourbon wears its painted iron-lace frames: the graffiti build's live spray-paint rims stay off
@@ -8290,6 +8335,8 @@ function fastForward(evs, m) {
     const card = $("fsCard");
     card.classList.remove("leaving");
     card.classList.toggle("x", extreme);
+    if (state.bonusHit) document.body.classList.add("roof");   // a bonus resumed: straight onto the rooftop
+    if (extreme) document.body.classList.add("xtreme");
     paintFsCount(cur, total || state.fsTotal || cur, true);
     card.classList.add("on");
     fitToScreen();
@@ -8656,7 +8703,8 @@ async function playRound(mode) {
   if (left > 0) await new Promise(r => setTimeout(r, left));   // real time: Rapid and Skip do not shorten a legal floor
 
   state.playing = false; state.skip = false;
-  document.body.classList.remove("poweron", "xtreme");   // the breaker drops; back to the dark office
+  document.body.classList.remove("poweron", "xtreme");   // the round is over
+  leaveRoof();                                           // back down into the bar (already on its way after a bonus)
   sfx("fsTick");   // its click
   setButtons(true);
   return ok;
@@ -9895,7 +9943,7 @@ function assetUrls() {
   if (VOODOO) for (const u of [...urls]) if (UNSHOWN_ART.test(u)) urls.delete(u);
   // each tier fetches only its own backgrounds: a phone never the 4K plate, the living street's layers or Doc's art;
   // a desktop never the phone paintings (the mobile tier, 2026-11-16)
-  const OTHER_TIER = window.MOBILE ? /assets\/(bonus_wall(_xtreme)?\.webp|logo_sign|bg\/|chars\/)/ : /assets\/mobile\//;   // (2026-11-20: + the Xtreme room, the sign)
+  const OTHER_TIER = window.MOBILE ? /assets\/(bonus_wall(_xtreme)?\.webp|logo_sign|bg\/|chars\/|feature_fx\/)/ : /assets\/mobile\//;   // (2026-12-11: + the intro cards' lights)   // (2026-11-20: + the Xtreme room, the sign)
   for (const u of [...urls]) if (OTHER_TIER.test(u)) urls.delete(u);
   for (const def of Object.values(SYM)) if (def.img) urls.add(def.img);
   for (const n of ["0","1","2","3","4","5","6","7","8","9","dot","comma"]) urls.add("assets/num/" + n + ".webp");
@@ -10660,7 +10708,10 @@ function totalWinScreen(amount, { total = true } = {}) {
       stopRain();
       wrap.classList.remove("up");             // the lettering and the sweep fade out
       step(150, hudBack);                      // and the bar springs back as they go
-      if ($("fsCard").classList.contains("on")) $("fsCard").classList.add("leaving");   // the bonus's counter drops away with them
+      if ($("fsCard").classList.contains("on")) {
+        $("fsCard").classList.add("leaving");   // the bonus's counter drops away with them
+        leaveRoof();                            // and the rooftop gives way to the bar
+      }
       step(420, () => {
         if ($("fsCard").classList.contains("on")) {   // the end of a bonus: its counter goes with it
           $("fsCard").classList.remove("on", "leaving");
@@ -10882,19 +10933,21 @@ function runFeatures() {
   wrap.className = "features";
   wrap.setAttribute("role", "dialog");
   wrap.setAttribute("aria-label", T("How the game works"));
-  const box = (icon, title, text, short) => `<div class="fbox"><div class="fin"><div class="ficon">${icon}</div><h3>${title}</h3><p class="flong">${text}</p><p class="fshort">${short}</p></div></div>`;
+  // each card its own painting (fb-gold / fb-encore / fb-fs): the title on its plate, the rest on its cream panel
+  const LIGHTS = { gold: ["off", "a", "b", "c"], encore: ["off", "a", "b", "c"], fs: ["off", "glow"] };   // (the card's light layers)
+  const box = (kind, icon, title, text, short) => `<div class="fbox fb-${kind}">${LIGHTS[kind].map(l => `<i class="fl fl-${l}" aria-hidden="true"></i>`).join("")}<h3>${title}</h3><div class="fin"><div class="ficon">${icon}</div><p class="flong">${text}</p><p class="fshort">${short}</p></div></div>`;
   wrap.innerHTML =
     `<img class="ftitle" src="${mobArt("assets/title_logo.webp")}" alt="${T("Broadway on Nashville")}" draggable="false">` +
     `<div class="fboxes">` +
-      box(`<img src="${SYM.M.img}" alt="${T("Gold Record")}" draggable="false"><div class="fmult" id="featMult" aria-label="x${fmtMult(FEATURE_VALUES[0])}">${[..."x" + fmtMult(FEATURE_VALUES[0])].map(ch => `<i class="vg g-${VGLYPH[ch] || ch}"></i>`).join("")}</div>`,
+      box("gold", `<img src="${SYM.M.img}" alt="${T("Gold Record")}" draggable="false"><div class="fmult" id="featMult" aria-label="x${fmtMult(FEATURE_VALUES[0])}">${[..."x" + fmtMult(FEATURE_VALUES[0])].map(ch => `<i class="vg g-${VGLYPH[ch] || ch}"></i>`).join("")}</div>`,
         T("Gold Record \u00b7 Multi"),
         T(`Lands with a value from <b>x1.25</b> to <b>x1000</b> - its disc shows how much: bronze, silver, gold, platinum, diamond. Every winning cluster is {paid|counted} first; then it goes off and leaves its value on five cells, and a cluster on those cells is multiplied by their sum.`),
         T(`<b>x1.25</b> to <b>x1000</b> on five cells.`)) +
-      box(`<img src="${mobArt("assets/flat/encore_icon.webp")}" alt="${T("Encore")}" draggable="false">`,
+      box("encore", `<img src="${mobArt("assets/flat/encore_icon.webp")}" alt="${T("Encore")}" draggable="false">`,
         T("Encore!"),
-        T(`When the board stops {paying|winning}, the crowd can call an <b>Encore</b>: the spotlight lands on a top symbol and every copy of one regular symbol on the board turns into it - then the board is {paid|counted} again. More often in the bonus.`),
-        T(`One regular symbol turns into a top one.`)) +
-      box(`<img src="${mobArt(SYM.BS.img)}" alt="${T("FS scatter")}" draggable="false"><img src="${mobArt(SYM.ES.img)}" alt="${T("XFS scatter")}" draggable="false">`,
+        T(`When the board stops {paying|winning}, the crowd can call an <b>Encore</b>: the spotlight lands on a top symbol and every copy of one regular symbol on the board turns into it, always making a cluster that pays - then the board is {paid|counted} again. More often in the bonus.`),
+        T(`One regular symbol turns into a top one - and it always pays.`)) +
+      box("fs", `<img src="${mobArt(SYM.BS.img)}" alt="${T("FS scatter")}" draggable="false"><img src="${mobArt(SYM.ES.img)}" alt="${T("XFS scatter")}" draggable="false">`,
         T("FS \u00b7 XFS \u00b7 Free Spins"),
         T(`<b>3</b>, <b>4</b> or <b>5</b> FS award <b>10</b>, <b>12</b> or <b>15</b> free spins; <b>2</b> XFS award <b>17</b> Xtreme spins where every Gold Record is <b>x2</b> or more. Every value stays on the board for the whole bonus.`),
         T(`<b>3+</b> FS: 10-15 spins. <b>2</b> XFS: 17.`)) +
@@ -11000,6 +11053,24 @@ function bonusIntroHow(extreme) {
       : `In the bonus every value stays on the board for the whole feature: nothing is wiped between spins, so the board only gets richer.`)}</p>` +
     `<p>${T(`Hit Parades - lines of <b>3</b> or <b>4</b> Gold Records - land far more often in here, every winning cluster leaves Tips (small multipliers) under itself, and an <b>Encore</b> comes far more often than in the base game.`)}</p>`;
 }
+// Down off the roof (2026-12-11): as a bonus's TOTAL WIN screen goes, the rooftop fades away to the bar's dark plate
+// and the bar's neon signs strike up again one after another (WallFX.start, as at the game's start) - not a cut from
+// one painting to the other at the round's end. Phones (a still painting a tier) and reduced motion simply swap.
+let roofLeaving = false;
+function leaveRoof() {
+  if (roofLeaving || !document.body.classList.contains("roof")) return;
+  const sc = $("bgscene");
+  if (!sc || window.MOBILE || REDUCED_MOTION || !sc.animate) { document.body.classList.remove("roof"); return; }
+  roofLeaving = true;
+  const out = sc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: "ease-in", fill: "forwards" });
+  out.onfinish = () => {
+    document.body.classList.remove("roof");
+    sc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: "ease-out" });
+    out.cancel();
+    roofLeaving = false;
+    if (window.WallFX && WallFX.start) WallFX.start();
+  };
+}
 function bonusIntro(spins, extreme) {
   musicTo("intro", .6);   // the base game's loop gives way to the intro's impact and build
   return new Promise(resolve => {
@@ -11066,6 +11137,7 @@ function bonusIntro(spins, extreme) {
     restyle(wrap);                      // flush, so the first change transitions
     wrap.classList.add("black");                // the game fades to black
     step(560, () => {                          // then the wall comes up
+      document.body.classList.add("roof");     // and, under the black, the bar gives way to the rooftop behind the board
       wrap.classList.add("up");
       phase = 1;
       if (state.auto > 0) holdTimer = setTimeout(go, Math.max(2200, 4500 * tempo()));   // quicker in Rapid, never too quick to read

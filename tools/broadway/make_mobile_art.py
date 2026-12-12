@@ -13,7 +13,8 @@ headroom, so the browser still draws it by scaling DOWN, as it did the full pict
                                                         (sized by CSS width and height, so the box is the same)
   title_logo.webp              2400x1279 -> 1340x714    drawn at most 1214x647 (the features screen, 440x956);
                                                         html.mobart .ftitle keeps the full file's aspect ratio
-  feature_box.webp             840x1074  -> 630x806     drawn at most 571x723 (stretched to its box: 100% 100%)
+  feature_gold/encore/fs.webp  840x1120  -> 630x840     the three painted intro cards (2026-12-11; feature_box.webp
+                                                        840x1074 -> 630x806 was drawn at most 571x723)
 
 Review 3 (the owner allowed the phone tier to change a little; these are still drawn scaled down):
   pictures drawn small (the HUD's bonus button, the shop's banners, the scatters' flat icons) at about twice the biggest
@@ -28,6 +29,7 @@ Two copies are cut down to what is drawn (same pixels, less to decode):
 
 Written to frontend/assets/mobile/lite/ under the same names. Lanczos, WebP at quality 94 (alpha lossless).
 """
+import sys
 from pathlib import Path
 from PIL import Image
 import numpy as np
@@ -40,7 +42,7 @@ JOBS = [   # (file under assets/, new width, new height)
     ("frame.webp", 1400, 1261),
     ("board_back.webp", 1400, 1261),
     ("title_logo.webp", 1340, 714),
-    ("feature_box.webp", 630, 806),
+    ("feature_gold.webp", 630, 840), ("feature_encore.webp", 630, 840), ("feature_fs.webp", 630, 840),
 ]
 # review 3: (file, new width) - the height keeps the file's aspect ratio. Sizes from tools/review/memprobe/picfit.py and
 # research/ios_memory_3/picmax.txt (the biggest box each is drawn into on a phone, device px)
@@ -89,7 +91,10 @@ def main():
     import json
     fitout = {}
     made = {}
+    only = set(sys.argv[1:])   # file names under assets/ to make (default: all)
     for name, w, h in JOBS:
+        if only and name not in only:
+            continue
         im = rgba(Image.open(SRC / name)).resize((w, h), Image.LANCZOS)
         made[name] = im
         out = OUT / name
@@ -104,7 +109,15 @@ def main():
             im.save(out, "WEBP", **OPTS)
         print(f"{name}: -> {w}x{h}  {(SRC / name).stat().st_size // 1024} KB -> {out.stat().st_size // 1024} KB")
     # the frame as four bars round its clear middle
-    fr = made["frame.webp"]
+    fr = made.get("frame.webp")
+    for name, w in JOBS3 if fr is None else ():
+        if name in only:
+            im = rgba(Image.open(SRC / name))
+            h = round(im.size[1] * w / im.size[0])
+            im.resize((w, h), Image.LANCZOS).save(OUT / name, "WEBP", **OPTS)
+            print(f"{name}: {im.size[0]}x{im.size[1]} -> {w}x{h}")
+    if fr is None:
+        return
     W, H = fr.size
     l, t, r, b = clear_rect(np.array(fr)[:, :, 3])
     bars = {"top": (0, 0, W, t), "bottom": (0, b, W, H), "left": (0, t, l, b), "right": (r, t, W, b)}

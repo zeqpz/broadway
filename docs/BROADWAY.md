@@ -50,13 +50,18 @@ Multi numerals: neon-tube figures coloured by value (glow baked into the glyph a
 
 When a spin's tumbles are over and the board pays nothing more, the crowd can call an **Encore**: a stage spotlight
 sweeps the board and locks onto a premium symbol (the Headliner, H1-H7), and **every copy of one regular symbol
-(L1 / L3 / L4) on the board turns into the Headliner**. Then the board is paid again and the tumbles carry on as
-normal (Gold Records go off, cell multipliers count). At most one Encore per spin (per free spin in a bonus). It can
+(L1 / L3 / L4) on the board turns into the Headliner**, and that always makes a paying cluster of it. Then the board is
+paid again and the tumbles carry on as normal (Gold Records go off, cell multipliers count). At most one Encore per spin (per free spin in a bonus). It can
 come on any spin, losing or winning, more often in the bonus.
 
 Math (`math-sdk/games/broadway_5x5`): after `settle_boosters`, if no wincap, roll `encore_chance_*` (base / free /
-extreme); source = a low symbol on the board (weighted by its count, needs >= 3 copies), target = a premium by
-`encore_target_weights`. Event, positions padded +1 like every other event:
+extreme); then among every (source, target) pair - source a low on the board with >= 3 copies, target a premium -
+keep only those whose swap makes a cluster of the target big enough to pay (`encore_pays`), and draw one weighted by
+the source's count x the target's `encore_target_weights`. No such pair, no Encore. (Owner, 2026-12-11: "make sure the
+encore is actually in the math and gives wins by creating lines / wins" - before, the source and target were drawn
+blind and about 4 Encores in 5 changed the board and paid nothing; on the test sims now 100% pay. Since every one
+pays, the odds came down - base 1/18 -> 1/90, standard free spins 1/6 -> 1/32, Xtreme 1/5 -> 1/32 - so the Encore's
+share of the return stays where it was: a paying Encore about as often as before, and no empty ones.) Event, positions padded +1 like every other event:
 
 ```
 {"type": "encore", "from": "L1", "to": "H3", "positions": [{"reel": r, "row": c}, ...]}

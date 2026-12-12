@@ -95,7 +95,8 @@
   const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   const rr = (a, b) => a + (b - a) * rnd();
   const pct = v => (v * 100).toFixed(3) + "%";
-  const xtreme = () => document.body.classList.contains("xtreme");
+  // the rooftop shows in both bonuses (owner, 2026-12-11): body.roof (index.html sets it under the intro's black)
+  const xtreme = () => document.body.classList.contains("roof");
   const AR = 16 / 9;   // the scene's box: a share of its width is this many times that share of its height
 
   // a ceiling fan seen from below, in the room's shadow (flat paint, brush-ink outline): four paddles on brass arms
@@ -207,7 +208,7 @@
       w.style.setProperty("--k", i % 2 ? "-1" : "1");
     }
 
-    // ---- the Xtreme rooftop: the fireworks show (shown only in the Xtreme Bonus)
+    // ---- the rooftop: the fireworks show (both bonuses since 2026-12-11; it was the Xtreme Bonus's alone)
     const roof = document.createElement("div");
     roof.className = "bwroof";
     scene.appendChild(roof);
